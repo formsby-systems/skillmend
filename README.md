@@ -7,7 +7,7 @@ Start with your existing project map, investigate one demonstrated gap, test a
 small improvement, and keep the evidence and rollback. Use with Codex, Claude Code
 or other Agent Skills hosts.
 
-**Private alpha, previously Project Memory Graph.** The first matched trial found
+**Experimental alpha, previously Project Memory Graph.** The first matched trial found
 no graph advantage: a compact map, our ledger workflow and an existing learning
 workflow each passed all three stages. We made the map the default. The ledger
 remains optional for retained source evidence and audit history.
@@ -149,7 +149,7 @@ Share sanitized onboarding failures, failed trials and later-use outcomes. See
 [validation](docs/validation.md), [contributing](CONTRIBUTING.md),
 [name and adoption research](docs/name-and-adoption.md), and
 [launch plan](docs/launch-plan.md). Stars are an attention signal; repeat useful
-work is the goal. There is no public launch or external user study yet.
+work is the goal. No external user study has been completed.
 
 MIT licensed. Linked projects and papers retain their own licenses; no private
 project material or third-party implementation is bundled.

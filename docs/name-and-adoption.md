@@ -33,7 +33,8 @@ Other rejected candidates included Proofloop, Runlore, Worklore and Loopkeep:
 each already has adjacent software uses. Availability alone did not decide the
 choice; clear scope and an honest promise matter more.
 
-The private repository is now [formsby-systems/skillmend](https://github.com/formsby-systems/skillmend).
+The repository was renamed [formsby-systems/skillmend](https://github.com/formsby-systems/skillmend)
+during private alpha preparation.
 Existing technical commands and stored memory remain compatible during this
 private alpha. Naming must not erase earlier results or require reinitialization.
 
@@ -64,5 +65,7 @@ accepted work and total upkeep separately. GitHub's metrics guidance distinguish
 attention from use; stars need not correlate with downloads or usage.
 [GitHub Open Source Metrics](https://opensource.guide/metrics/).
 
-Keep the repository private while those questions remain open. No public campaign,
-creator outreach, directory submission or external user study is reported here.
+Keep effectiveness claims provisional while those questions remain open. A public
+alpha can invite opt-in testing after release/privacy review and maintainer
+approval. No campaign, creator outreach, directory submission or external user
+study is reported here.

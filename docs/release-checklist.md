@@ -1,7 +1,8 @@
 # Release readiness
 
-Candidate: **0.1.0a4 alpha**. The repository remains private. Publication is a
-separate maintainer decision after reviewing the exact candidate and release notes.
+Candidate: **0.1.0a4 alpha**. This checklist records preparation while the repository
+is private. Publication is a separate maintainer decision after reviewing the exact
+candidate and release notes.
 
 ## What is ready
 
@@ -43,8 +44,9 @@ and retain evidence for these gates. An earlier pass does not certify a later di
 
 After approval, verify the candidate has not changed, make the repository public,
 validate unauthenticated clone/install from that public source, and publish the
-reviewed draft as an **alpha prerelease**. Update the private-alpha label at that
-step. Do not automatically send announcements or contact prospective users.
+reviewed draft as an **alpha prerelease**. The experimental-alpha label applies
+before and after publication. Do not automatically send announcements or contact
+prospective users.
 
 Authenticated Claude use, unfamiliar humans returning across independent projects,
 net productivity, long-term retention and demand remain unproved. Disclose those
