@@ -1,4 +1,4 @@
-# Working on Project Memory Graph
+# Working on Skillmend
 
 Keep the skill provider neutral and the runtime dependency free (Python 3.10+).
 Read `docs/architecture.md` before changing record or evidence semantics.

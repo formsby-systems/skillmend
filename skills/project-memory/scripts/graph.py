@@ -16,7 +16,7 @@ import time
 import uuid
 import warnings
 
-VERSION = "0.1.0a3"
+VERSION = "0.1.0a4"
 SCHEMA = 2
 READABLE_SCHEMAS = {1, 2}
 MAX_SOURCE = 1024 * 1024
@@ -75,7 +75,7 @@ def relative_path(value):
     text_value(value, "path", 1024)
     p = PurePosixPath(value)
     if p.is_absolute() or "\\" in value or value != p.as_posix() or any(x in {"", ".", ".."} for x in value.split("/")):
-        fail("unsafe_path", "Only normalized relative paths are accepted")
+        fail("unsafe_path", "Use a normalized project-relative path, such as docs/result.json; absolute paths, '.' and '..' are not accepted")
     for component in p.parts:
         name = component.lower()
         if (name in {".git", ".project-memory", ".ssh", ".aws", ".gnupg", "id_rsa", "id_ed25519"}
@@ -152,6 +152,8 @@ class Graph:
             fail("invalid_root", "root must be an existing canonical absolute directory")
         if not isinstance(allow, list) or not allow:
             fail("invalid_input", "At least one approved relative source root is required")
+        if "." in allow:
+            fail("unsafe_path", "Approve existing project-relative subdirectories, such as docs or src; --allow . is not supported")
         allow = sorted(set(relative_path(p) for p in allow))
         for entry in allow:
             path = graph.root / entry
@@ -830,7 +832,8 @@ def parser():
     commands = p.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init")
     init.add_argument("--goal", required=True)
-    init.add_argument("--allow", action="append", required=True)
+    init.add_argument("--allow", action="append", required=True,
+                      help="Existing project-relative source subdirectory (e.g. docs); repeat as needed; '.' is excluded")
     commands.add_parser("status")
     commands.add_parser("prepare")
     add = commands.add_parser("add")
@@ -856,7 +859,8 @@ def parser():
     for command in (consult, use):
         command.add_argument("--lesson", "--record", dest="lesson", action="append", required=True,
                              help="Selected lesson or procedure ID; repeat for each record")
-        command.add_argument("--outcome", required=True)
+        command.add_argument("--outcome", required=True,
+                             help="Project-relative JSON path under an approved directory; new and absent at consult time")
         command.add_argument("--key", required=True)
         command.add_argument("--base", required=True, help="JSON file containing prepare output or its base field")
     backup = commands.add_parser("backup")

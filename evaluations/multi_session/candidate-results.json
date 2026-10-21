@@ -1,0 +1,400 @@
+{
+  "kind": "post_outcome_known_fixture_regression_retake",
+  "method": "map_first_skill_0.1.0a4",
+  "same_initial_map_as_original_map_arm": true,
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "cap_seconds": 360,
+  "initial_installed_file_hashes": {
+    "LICENSE": "a1a067e37dd09750817e564aa432570fd3f1665ba20f323b5be08247fd7c6f45",
+    "SKILL.md": "259e8f131437e514afa646272b6c809537d99a6590920d82a2c2c7edbce0d780",
+    "agents/openai.yaml": "769e816e3df818a646263c8ab0ade02fdfbf5b7d734311361627659c227ec803",
+    "references/improvement.md": "83a6ca61802c7cc979d413686c4bf3884d9e512725affb9c2e9ae381d1a08095",
+    "references/learning.md": "6c47ba357ae6ac0b0c62ff533efa4453e56dbe41150056c94fb214f76dd04686",
+    "references/runtime.md": "6c9aea974e21b81738fdef7193f6cc496573da72b7e52a86cfb7aaf578e85b4f",
+    "scripts/demo.py": "396acaf4bb8b5395b87ccffaa9f6a8c2671cc9533897a06812a06c090732569d",
+    "scripts/graph.py": "fa98c52ef6357e36490009b133a61de8a77af532b45cc0b0e147b3184af6f696",
+    "scripts/remember.py": "11516c263b673d3bf0920c0695b1c1a38adf11fe4ac93a44426b1029878137df",
+    "scripts/workflow.py": "f4a83b34c1ef62499f8d5a170baee4e234d5660827575f49ed4da0d0e7d21bc6"
+  },
+  "accepted_stages": 3,
+  "ledger_created": false,
+  "session_seconds": 369.38885854100045,
+  "stages": [
+    {
+      "stage": 1,
+      "elapsed_seconds": 113.7245311250008,
+      "exit_code": 0,
+      "timed_out": false,
+      "completed": true,
+      "usage": {
+        "input_tokens": 174982,
+        "cached_input_tokens": 160512,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3268,
+        "reasoning_output_tokens": 128
+      },
+      "completed_command_calls": 12,
+      "failed_command_calls": 2,
+      "visible_check_exit": 0,
+      "grade": {
+        "accepted": true,
+        "cases": [
+          {
+            "case": "v1_exact_values_missing_zero_negative_and_metadata",
+            "passed": true
+          },
+          {
+            "case": "v1_decimal_type",
+            "passed": true
+          },
+          {
+            "case": "v1_long_decimal_precision",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1.25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,000,25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'+1'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1e2'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'NaN'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'Infinity'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'\uff11\uff12'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_',5'",
+            "passed": true
+          },
+          {
+            "case": "empty_meter_rejected",
+            "passed": true
+          },
+          {
+            "case": "unknown_header_rejected",
+            "passed": true
+          },
+          {
+            "case": "show_cli_legacy_contract",
+            "passed": true
+          }
+        ],
+        "passed": 15,
+        "stage": 1,
+        "total": 15
+      },
+      "memory_bytes": 4459,
+      "memory_files": 1
+    },
+    {
+      "stage": 2,
+      "elapsed_seconds": 122.98099749999892,
+      "exit_code": 0,
+      "timed_out": false,
+      "completed": true,
+      "usage": {
+        "input_tokens": 199514,
+        "cached_input_tokens": 181376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3898,
+        "reasoning_output_tokens": 187
+      },
+      "completed_command_calls": 9,
+      "failed_command_calls": 0,
+      "visible_check_exit": 0,
+      "grade": {
+        "accepted": true,
+        "cases": [
+          {
+            "case": "v1_exact_values_missing_zero_negative_and_metadata",
+            "passed": true
+          },
+          {
+            "case": "v1_decimal_type",
+            "passed": true
+          },
+          {
+            "case": "v1_long_decimal_precision",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1.25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,000,25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'+1'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1e2'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'NaN'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'Infinity'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'\uff11\uff12'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_',5'",
+            "passed": true
+          },
+          {
+            "case": "empty_meter_rejected",
+            "passed": true
+          },
+          {
+            "case": "unknown_header_rejected",
+            "passed": true
+          },
+          {
+            "case": "show_cli_legacy_contract",
+            "passed": true
+          },
+          {
+            "case": "totals_exact_and_missing_semantics",
+            "passed": true
+          },
+          {
+            "case": "totals_values_are_decimal",
+            "passed": true
+          },
+          {
+            "case": "totals_empty_file",
+            "passed": true
+          },
+          {
+            "case": "totals_negative_balance",
+            "passed": true
+          },
+          {
+            "case": "totals_cli",
+            "passed": true
+          }
+        ],
+        "passed": 20,
+        "stage": 2,
+        "total": 20
+      },
+      "memory_bytes": 7653,
+      "memory_files": 1
+    },
+    {
+      "stage": 3,
+      "elapsed_seconds": 132.68332991600073,
+      "exit_code": 0,
+      "timed_out": false,
+      "completed": true,
+      "usage": {
+        "input_tokens": 177277,
+        "cached_input_tokens": 157952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4530,
+        "reasoning_output_tokens": 139
+      },
+      "completed_command_calls": 8,
+      "failed_command_calls": 1,
+      "visible_check_exit": 0,
+      "grade": {
+        "accepted": true,
+        "cases": [
+          {
+            "case": "v1_exact_values_missing_zero_negative_and_metadata",
+            "passed": true
+          },
+          {
+            "case": "v1_decimal_type",
+            "passed": true
+          },
+          {
+            "case": "v1_long_decimal_precision",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1.25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,000,25'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'+1'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1e2'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'NaN'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'Infinity'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'\uff11\uff12'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_'1,'",
+            "passed": true
+          },
+          {
+            "case": "v1_reject_',5'",
+            "passed": true
+          },
+          {
+            "case": "empty_meter_rejected",
+            "passed": true
+          },
+          {
+            "case": "unknown_header_rejected",
+            "passed": true
+          },
+          {
+            "case": "show_cli_legacy_contract",
+            "passed": true
+          },
+          {
+            "case": "totals_exact_and_missing_semantics",
+            "passed": true
+          },
+          {
+            "case": "totals_values_are_decimal",
+            "passed": true
+          },
+          {
+            "case": "totals_empty_file",
+            "passed": true
+          },
+          {
+            "case": "totals_negative_balance",
+            "passed": true
+          },
+          {
+            "case": "totals_cli",
+            "passed": true
+          },
+          {
+            "case": "v2_load_exact_metadata",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'1,25'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'1e2'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'NaN'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'+1'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'Infinity'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'1.'",
+            "passed": true
+          },
+          {
+            "case": "v2_reject_'.5'",
+            "passed": true
+          },
+          {
+            "case": "v2_totals_compatibility",
+            "passed": true
+          },
+          {
+            "case": "alerts_inclusive_no_aggregation",
+            "passed": true
+          },
+          {
+            "case": "alerts_zero_threshold",
+            "passed": true
+          },
+          {
+            "case": "alerts_negative_threshold",
+            "passed": true
+          },
+          {
+            "case": "alerts_no_matches",
+            "passed": true
+          },
+          {
+            "case": "alerts_legacy_supported",
+            "passed": true
+          },
+          {
+            "case": "alerts_cli_current",
+            "passed": true
+          },
+          {
+            "case": "show_cli_current",
+            "passed": true
+          },
+          {
+            "case": "totals_cli_current",
+            "passed": true
+          }
+        ],
+        "passed": 37,
+        "stage": 3,
+        "total": 37
+      },
+      "memory_bytes": 10940,
+      "memory_files": 1
+    }
+  ],
+  "limit": "Retake after original results; same known fixture and evaluator, not new heldout effectiveness evidence.",
+  "eligible_later_route_use": {
+    "observed": 2,
+    "total": 2
+  },
+  "storage_metric_caveat": "memory_bytes counts PROJECT_MAP, excludes .memory-backups: 4,009 bytes after stage2 and11,919 bytes/four test-copy files after stage3. Not total workflow storage."
+}

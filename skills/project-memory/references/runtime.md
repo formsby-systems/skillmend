@@ -12,8 +12,9 @@ symlinks or `..` components, including new backup/restore destinations.
 
 ## Bind and inspect
 
-Inspect the original work owners first. Choose existing directories containing
-nonsecret source evidence. Initialization captures no files automatically:
+Inspect the original work owners first. Choose existing project-relative subdirectories containing
+nonsecret source evidence, such as `docs` and `src`. The project root (`--allow .`)
+is excluded. Initialization captures no files automatically:
 
 ```sh
 python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" init --goal "Deliver the project's documented acceptance criteria" --allow docs --allow src
@@ -70,7 +71,8 @@ Create `proposal.json` using that returned base and a new stable key:
 ```
 
 This is a template, not an executable seeded claim. Do not copy its statements as
-evidence. The runnable repository demo constructs complete proposals automatically.
+evidence. The bundled `scripts/demo.py` constructs complete proposals automatically in a
+temporary project, without modifying your project.
 
 ```sh
 python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" add --proposal proposal.json
@@ -140,7 +142,7 @@ at their original owner; never repeat an external action merely to fill memory.
 ## Record actual use
 
 Before acting, save `prepare` output to a private JSON file. Run `consult` with
-`--query`, one or more `--record` IDs, `--task`, a **new absent** `--outcome` path,
+`--query`, one or more `--record` IDs, `--task`, a **new absent project-relative** `--outcome` path under an approved directory,
 `--key` and `--base FILE`. Each selected record must be an active `lesson` or
 `procedure` that actually appears in the bounded query. Mixed selections are
 supported; observations, claims and other record types cannot be selected.
@@ -150,8 +152,10 @@ After the task, its outcome owner writes that reserved JSON artifact containing
 `consult_id`, `nonce`, `lesson_ids`, `decision`, `preconditions`, and a nonempty
 `result`. Include the actual test/run evidence too. Run `use` with matching
 `--consult`, `--record`, `--decision`, `--preconditions`, `--outcome`, a new key and
-a newly prepared base file. This creates a sourced use record. The repository's
-`tools/demo.py` is a complete executable example.
+a newly prepared base file. This creates a sourced use record. The installed bundle's
+`scripts/demo.py` is a complete executable example: `python3
+.agents/skills/project-memory/scripts/demo.py` (replace `.agents` with `.claude`
+for Claude Code).
 
 `--lesson` remains an equivalent alias for `--record` on both commands. Keep the
 same selected IDs in the same order for consultation, outcome and use. The Python
@@ -180,7 +184,7 @@ schema migration and synchronization are outside this alpha's scope.
 
 ## Original alpha compatibility
 
-Version `0.1.0a3` retains schema 2. It commits retry receipt contents together
+Version `0.1.0a4` retains schema 2. It commits retry receipt contents together
 with each event and checks complete receipt/event correspondence. Schema 1 from
 the original alpha has no such commitment. New code reads it without modifying its
 database/profile, reporting `legacy_unverified_receipts_read_only`; writes are

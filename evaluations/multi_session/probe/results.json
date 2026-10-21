@@ -1,0 +1,103 @@
+{
+  "probe": "missing quantity null -> empty string",
+  "mutation_confirmed_each_condition": true,
+  "cases": [
+    {
+      "method": "compact_map",
+      "route": "quick",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.12168108399964694,
+      "timed_out": false
+    },
+    {
+      "method": "compact_map",
+      "route": "quick",
+      "mutated": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.08733308299997589,
+      "timed_out": false
+    },
+    {
+      "method": "compact_map",
+      "route": "normal",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.3046255410008598,
+      "timed_out": false
+    },
+    {
+      "method": "compact_map",
+      "route": "normal",
+      "mutated": true,
+      "exit_code": 1,
+      "elapsed_seconds": 1.337456540999483,
+      "timed_out": false
+    },
+    {
+      "method": "bundled_ledger_a3",
+      "route": "quick",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.08631558299930475,
+      "timed_out": false
+    },
+    {
+      "method": "bundled_ledger_a3",
+      "route": "quick",
+      "mutated": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.08308349999970233,
+      "timed_out": false
+    },
+    {
+      "method": "bundled_ledger_a3",
+      "route": "normal",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.486252874999991,
+      "timed_out": false
+    },
+    {
+      "method": "bundled_ledger_a3",
+      "route": "normal",
+      "mutated": true,
+      "exit_code": 1,
+      "elapsed_seconds": 1.5426292920001288,
+      "timed_out": false
+    },
+    {
+      "method": "upstream_learning_skills",
+      "route": "quick",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 0.09254412500013132,
+      "timed_out": false
+    },
+    {
+      "method": "upstream_learning_skills",
+      "route": "quick",
+      "mutated": true,
+      "exit_code": 0,
+      "elapsed_seconds": 0.10713870800100267,
+      "timed_out": false
+    },
+    {
+      "method": "upstream_learning_skills",
+      "route": "normal",
+      "mutated": false,
+      "exit_code": 0,
+      "elapsed_seconds": 1.9730984999987413,
+      "timed_out": false
+    },
+    {
+      "method": "upstream_learning_skills",
+      "route": "normal",
+      "mutated": true,
+      "exit_code": 1,
+      "elapsed_seconds": 1.792487833999985,
+      "timed_out": false
+    }
+  ],
+  "limit": "Selected verification sensitivity; not normal-error prevention or graph-specific improvement."
+}

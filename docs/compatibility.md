@@ -1,13 +1,15 @@
 # Compatibility
 
 The bundle follows the [Agent Skills format](https://agentskills.io/specification).
-It requires a POSIX host (Linux/macOS) that can read local files and execute Python 3.10+ with the
-standard-library `sqlite3` module. It calls no model APIs and uses no hosted graph.
+The default workflow uses existing project files. Its optional bundled runtime
+requires a POSIX host (Linux/macOS), Python 3.10+ and standard-library `sqlite3`.
+It calls no model APIs and uses no hosted graph. The product is named Skillmend;
+the `project-memory` installation directory and invocation remain compatible.
 
 | Host | Project installation | Invocation | Evidence level |
 | --- | --- | --- | --- |
 | Codex | `.agents/skills/project-memory/` | `$project-memory` | Real fresh-session synthetic workflow tested; see trace review below |
-| Claude Code | `.claude/skills/project-memory/` | `/project-memory` | Installer/runtime checked; live attempt stopped before inference because no account was signed in |
+| Claude Code | `.claude/skills/project-memory/` | `/project-memory` | Installer/runtime checked; authenticated live sessions deferred by user |
 | Other Agent Skills hosts | Host-specific skill directory | Host-specific | Common format; individual integration untested |
 
 This table does not claim fresh live sessions in every host. Automatic selection
@@ -39,8 +41,9 @@ For regular use, merge a short instruction into the existing `AGENTS.md` or
 ```text
 Use the project-memory skill when resuming substantial work or making a decision
 that earlier results could inform. Check original evidence and current conditions.
-After meaningful verified results, update the existing work owner and record the
-reusable lesson. Report conflicts and unknowns; memory grants no permissions.
+Use the existing map first. After meaningful verified results, preserve the
+reusable lesson and test a small procedure improvement when justified. Retain
+failed trials and rollback. Report unknowns; memory grants no permissions.
 ```
 
 This is guidance, not an automatic hook. The package installs no background job,

@@ -1,5 +1,10 @@
 # Adoption plan: earn repeat use before chasing stars
 
+Product name: **Skillmend — Project learning for coding agents.** The current
+map-first default follows a [negative graph comparison](multi-session-comparison.md);
+the earlier graph-warning demonstration below remains an optional-runtime example,
+not the central product claim.
+
 This is a proposed launch plan. It does not report a campaign, external testers
 or achieved growth. Publication and outreach require a separate deliberate release.
 

@@ -1,148 +1,114 @@
-# Project Memory Graph
+# Skillmend
 
-**Turn project results into tested procedures your next agent can reuse.**
+**Project learning for coding agents.**
 
-A project-specific learning workflow for Codex, Claude Code and other Agent Skills
-hosts. Inspect what failed, preserve the evidence, test a better working procedure,
-and put it on the route the next agent actually uses. A small evidence graph helps
-recover earlier lessons and see which source files changed before reusing them.
+Turn a real project result into a tested procedure the next session can use.
+Start with your existing project map, investigate one demonstrated gap, test a
+small improvement, and keep the evidence and rollback. Use with Codex, Claude Code
+or other Agent Skills hosts.
 
-Local SQLite. Python standard library. No graph server or telemetry. The memory
-runtime needs no API key; your coding agent still needs its normal account access.
-**Alpha:** useful memory mechanics are testable; productivity gains are not yet
-established.
-
-## The problem
-
-Your agent remembers a passing test. The code or requirement has changed.
-The old result is still useful history, but it cannot establish a current pass.
-
-Project Memory Graph connects observations, lessons and procedures to captured
-source evidence. It keeps corrections and history, flags changed sources, and
-returns a small task packet. It can sit alongside an existing memory/workboard;
-the bundled ledger is a small-project option. Concrete integrations with other
-memory services are not included. Your project's original owners keep their authority.
-
-```mermaid
-flowchart LR
-    G[Project goal] --> O[Observed result]
-    O --> L[Evidence-backed lesson]
-    L --> P[Procedure or regression check]
-    P --> U[Later task and observed outcome]
-    U --> L
-```
-
-The skill teaches the learning workflow. It can improve a project-owned skill,
-check, reference or harness through a bounded trial: retain a baseline, declare
-what would disprove the proposed improvement, test the normal entrypoint, and
-keep or withdraw it with an exact rollback. Deployment, invocation and observed
-benefit are tracked separately. Use your existing work and memory owners first.
-
-The bundled runtime makes records,
-relationships and source captures persistent. This is external memory, not model
-training or a promise that an agent can never repeat a mistake.
-
-## Try it
-
-Requires Linux/macOS and Python 3.10+ with `sqlite3`. The demo uses an isolated temporary project:
-it observes a numeric sorting failure, records a lesson, corrects the behavior,
-consults the lesson before another task, and captures the later result.
-
-```sh
-git clone https://github.com/formsby-systems/project-memory-graph.git
-cd project-memory-graph
-python3 tools/demo.py
-```
+**Private alpha, previously Project Memory Graph.** The first matched trial found
+no graph advantage: a compact map, our ledger workflow and an existing learning
+workflow each passed all three stages. We made the map the default. The ledger
+remains optional for retained source evidence and audit history.
+[Read the comparison](docs/multi-session-comparison.md).
 
 ## Give it to your agent
 
-Install the self-contained skill into your project:
+Requires a host that can read local skill files. The optional scripts require
+Linux/macOS and Python 3.10+ with `sqlite3`; no graph server, API key or telemetry.
+Your coding agent still needs its normal account access.
 
 ```sh
-# Choose your agent, or use --agent both.
+git clone https://github.com/formsby-systems/skillmend.git
+cd skillmend
 python3 tools/install.py --agent codex --project /path/to/your/project
-python3 tools/install.py --agent claude --project /path/to/your/project
+# Or: --agent claude / --agent both
 ```
 
-Then invoke `$project-memory` in Codex or `/project-memory` in Claude Code:
+Invoke `$project-memory` in Codex or `/project-memory` in Claude Code. The technical
+skill name stays compatible with earlier installs while the product is Skillmend.
 
 ```text
-Use the project-memory skill to inspect this project's goal, current work owners,
-evidence, memory and agent procedures. Find one demonstrated recurring gap. Use
-our existing systems where they fit. Propose and test the smallest project-owned
-procedure, skill or harness change, with a baseline, falsifier and rollback.
-Preserve failed trials and put an accepted change on the actual invocation route.
-Distinguish installation, real use and observed benefit. Capture only selected
-nonsecret evidence; verify recovery before relying on new memory.
+Use the project-memory skill. Read our existing project map and original evidence.
+Find one demonstrated workflow gap, test the smallest project-owned improvement,
+and put an accepted change on the route the next session actually uses. Preserve
+failed trials, conditions and rollback. Keep the simplest memory method that helps.
 ```
 
-The installer refuses overwrites and leaves existing instructions intact. For
-ongoing use, review and merge the short routing instruction in
-[compatibility and rollback](docs/compatibility.md). Other compatible hosts can
-load `skills/project-memory/`; local Python execution is still required.
+Installation preserves existing instructions, refuses overwrites and creates no
+memory store. [Compatibility and rollback](docs/compatibility.md) explains ongoing
+routing, upgrades and removal. Codex has real fresh-session tests. Claude's loading
+behavior is researched; authenticated sessions are deferred, not reported as tested.
 
-## Record a lesson without proposal JSON
+## How it works
 
-After saving an actual result to its existing owner, record one sourced lesson:
+1. Read the current goal, work owners, map and decisive original sources.
+2. Diagnose one failure or reusable success; name the evidence and conditions.
+3. Test a small procedure, check or skill change against a baseline and regressions.
+4. Put it on the normal working route, retaining an exact rollback.
+5. Observe actual use and outcomes in a later session. Keep negatives and count upkeep.
+
+A compact source-linked map is enough to start. The skill adds a disciplined trial
+and later-use workflow, not a requirement to maintain another database. It can
+improve project-owned procedures under the project's existing authority; it grants
+no new permissions and installs no hooks or background work.
+
+[The skill](skills/project-memory/SKILL.md) and
+[improvement guide](skills/project-memory/references/improvement.md) define the
+workflow. [Evaluation](docs/evaluation.md) explains how to test its value.
+
+## Optional evidence ledger
+
+The bundled standard-library SQLite runtime retains selected source bytes,
+changed-byte warnings, typed records, authored links, append-only corrections,
+consultation/result bindings and read-only historical recovery. Compare its upkeep
+with your map before adopting it. Concrete adapters to other memory services are
+not bundled.
+
+Try its isolated synthetic failure → correction → later-use demo:
 
 ```sh
-python3 .agents/skills/project-memory/scripts/remember.py --root "$PWD" --key sorting1 --text "Use a numeric key for numeric score strings; check multi-digit inputs." --source docs/result.md
-python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" query --query "avoid the numeric sorting bug"
+python3 tools/demo.py
 ```
 
-Initialize the project once through the skill first; `docs/result.md` must be real
-evidence under an approved directory. The helper saves the original proposal so
-exact retries remain exact. Use a new key for a new result. Advanced claims and
-corrections retain the explicit proposal interface.
+The installed bundle also includes `scripts/demo.py`; it runs independently of
+this checkout. See [the runtime guide](skills/project-memory/references/runtime.md)
+for initialization, short lesson capture, commands and backup. Keep selected
+sources and memory private. [Data handling](docs/privacy.md) describes the limits.
 
-## What you get
+## What the evidence supports
 
-- A project improvement workflow: diagnose, research, test, route, observe, revise.
-- Typed records and explicit relationships, backed by original source captures.
-- Project identity checks, bounded retrieval and visible source freshness.
-- Conflicts, append-only corrections and historical views.
-- Atomic updates, replay receipts and consistent backup/isolated restoration.
-- A learning workflow that connects earlier evidence to a later observed result.
+The nine-session comparison observed equal accepted work and later route use,
+with less session effort for the map. It exposed setup/path/demo friction we
+repaired. This is one synthetic project sequence, not a productivity estimate or
+proof that any tool prevents mistakes permanently. The graph's changed-source
+warning worked, but the current contract was already read before that warning.
 
-Read [the runtime guide](skills/project-memory/references/runtime.md) for commands
-and examples, [the improvement workflow](skills/project-memory/references/improvement.md)
-for changing project procedures, [architecture](docs/architecture.md) for semantics and limits, and
-[research](docs/research.md) for the evidence behind the design.
-See [validation](docs/validation.md) for what was actually checked and what remains
-unproved.
+Lexical ledger retrieval still misses relevant paraphrases and can return weak
+matches. It provides no semantic inference or model training. Schema-1 stores
+remain read-only; schema 2 is unchanged. No automatic migration or writable
+recovery promotion is offered.
 
-## Keep expectations precise
+Use [alternatives and fit](docs/alternatives.md) to choose between existing maps,
+learning tools, Graphify, Obsidian and this workflow. We have not demonstrated
+superiority over those products. Our testable proposition is a small, reversible
+project learning loop with observable later use; its incremental value over good
+project instructions remains unproven.
 
-This is a small local evidence graph with ranked lexical retrieval and labeled
-one-hop relationships. Multi-term discovery deliberately requires more than one
-matching term; relevant paraphrases can still be missed. Exact IDs and focused
-artifact/error terms are useful fallbacks. It does not implement
-OWL, general logical inference, embeddings, automatic transcript extraction or
-a distributed multi-agent scheduler. Native memory or one checkpoint file can
-be enough for a small task. Use a richer backend when your actual workload needs
-it; the skill can work with an existing compatible service.
+## Help test it
 
-The runtime is local, but recalled content enters your agent's context and follows
-that host/provider's data handling. Source captures and backups may contain
-sensitive material. Keep them private; do not commit or upload them automatically.
-See [data handling](docs/privacy.md).
+```sh
+python3 -m unittest discover -s tests -v
+python3 tools/demo.py
+python3 evaluations/recall.py
+```
 
-The category is established. See [alternatives and fit](docs/alternatives.md) before
-choosing another memory store. Generic self-improvement guidance is also widely
-available. Our narrower hypothesis is that source checks, retained contrary
-evidence, reversible procedure trials and verified later use are useful together.
-No comparative productivity advantage has been demonstrated.
-Newer code reads original schema-1 alpha stores
-without changing them; those stores are read-only with unverified-receipt warnings.
-There is no automatic format migration or writable recovery promotion.
+Share sanitized onboarding failures, failed trials and later-use outcomes. See
+[validation](docs/validation.md), [contributing](CONTRIBUTING.md),
+[name and adoption research](docs/name-and-adoption.md), and
+[launch plan](docs/launch-plan.md). Stars are an attention signal; repeat useful
+work is the goal. There is no public launch or external user study yet.
 
-## Help make it useful
-
-Run `python3 -m unittest discover -s tests -v` and try the demo. Share small sanitized
-reproductions, onboarding problems and measured results—including failures. See
-[contributing](CONTRIBUTING.md) and [evaluation](docs/evaluation.md). If the workflow
-helps your project, a star helps other people find it.
-
-MIT licensed. Research papers and linked third-party projects retain their own
-licenses; no paper text, private project memory or third-party implementation is
-bundled.
+MIT licensed. Linked projects and papers retain their own licenses; no private
+project material or third-party implementation is bundled.

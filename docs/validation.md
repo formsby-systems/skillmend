@@ -1,12 +1,13 @@
 # Alpha validation
 
-Version: `0.1.0a3`. These are software and workflow checks on synthetic projects,
+Version: `0.1.0a4`. These are software and workflow checks on synthetic projects,
 not a benchmark demonstrating productivity or permanent mistake prevention.
 
 The follow-up [independent review](independent-review.md) includes a real receipt
 integrity defect found after the first release checks, its repair, the candid
 usability verdict, competing alternatives and remaining false-positive retrieval.
-The current suite has 56 tests. The conservative retrieval rule finds 15/20
+The current suite has 57 tests, including execution from an installed bundle
+without the repository layout. The conservative retrieval rule finds 15/20
 intended lessons in the original set, with 8/8 unrelated queries empty and all
 four known one-word traps rejected. The frozen independent-agent mixed-topic set
 finds 6/8 intended records with 2/4 unrelated queries empty. This is a documented
@@ -49,6 +50,14 @@ retrieval or utility benchmark. Inspect the [complete evaluation](evaluation.md)
   exact rollback and later ordinary entrypoint. The optional scaffold is not an
   execution harness. It refuses known instruction paths and reports custom host
   activation as unchecked; no new memory store is required by this workflow.
+
+- The [matched fresh-session comparison](multi-session-comparison.md) retained
+  all nine original outcomes. Every method passed all stages and used the normal
+  check in both later sessions; no graph advantage was observed. The selected
+  regression probe confirms better detection from the combined check in all arms.
+  The default now starts with the existing map; the ledger is optional. Three
+  further fresh sessions passed the same stages using the revised skill and a
+  map without creating a ledger. This known-fixture retake is not held-out evidence.
 
 The first local test environment is macOS with Python 3.14.5. GitHub Actions runs
 the suite and demo on the declared Linux/macOS matrix; inspect the actual Checks

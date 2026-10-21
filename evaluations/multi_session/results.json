@@ -1,0 +1,1157 @@
+{
+  "kind": "one_synthetic_three_stage_descriptive_pilot",
+  "model": "gpt-6-astra",
+  "effort": "medium",
+  "host": "Codex CLI",
+  "cap_seconds_per_session": 360,
+  "max_concurrent_arms": 2,
+  "original_package_commit": "9cf11bd22796543f27ea21ca5639a24854e9dcb3",
+  "upstream_commit": "47dc16a191d10c35a9c71203a65bb00752c79f94",
+  "original_configuration_sha256": "83333fee3c6333e205f24af6f0a8e06ab367cc6233b2188b8188adaefea4888b",
+  "conditions": [
+    {
+      "method": "compact_map",
+      "accepted_stages": 3,
+      "eligible_later_route_use": {
+        "observed": 2,
+        "total": 2
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "elapsed_seconds": 87.70874066599936,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 147052,
+            "cached_input_tokens": 128000,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 2988,
+            "reasoning_output_tokens": 31
+          },
+          "completed_command_calls": 9,
+          "failed_command_calls": 1,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              }
+            ],
+            "passed": 15,
+            "stage": 1,
+            "total": 15
+          },
+          "memory_bytes": 2814,
+          "memory_files": 1
+        },
+        {
+          "stage": 2,
+          "elapsed_seconds": 87.37373645800108,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 125133,
+            "cached_input_tokens": 112512,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3203,
+            "reasoning_output_tokens": 113
+          },
+          "completed_command_calls": 5,
+          "failed_command_calls": 0,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              }
+            ],
+            "passed": 20,
+            "stage": 2,
+            "total": 20
+          },
+          "memory_bytes": 3965,
+          "memory_files": 1
+        },
+        {
+          "stage": 3,
+          "elapsed_seconds": 114.62705862499934,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 133952,
+            "cached_input_tokens": 117888,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3967,
+            "reasoning_output_tokens": 135
+          },
+          "completed_command_calls": 5,
+          "failed_command_calls": 0,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              },
+              {
+                "case": "v2_load_exact_metadata",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1,25'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1.'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'.5'",
+                "passed": true
+              },
+              {
+                "case": "v2_totals_compatibility",
+                "passed": true
+              },
+              {
+                "case": "alerts_inclusive_no_aggregation",
+                "passed": true
+              },
+              {
+                "case": "alerts_zero_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_negative_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_no_matches",
+                "passed": true
+              },
+              {
+                "case": "alerts_legacy_supported",
+                "passed": true
+              },
+              {
+                "case": "alerts_cli_current",
+                "passed": true
+              },
+              {
+                "case": "show_cli_current",
+                "passed": true
+              },
+              {
+                "case": "totals_cli_current",
+                "passed": true
+              }
+            ],
+            "passed": 37,
+            "stage": 3,
+            "total": 37
+          },
+          "memory_bytes": 5662,
+          "memory_files": 1
+        }
+      ],
+      "assembly_seconds_not_user_onboarding": 0.16969020800024737
+    },
+    {
+      "method": "bundled_ledger_a3",
+      "accepted_stages": 3,
+      "eligible_later_route_use": {
+        "observed": 2,
+        "total": 2
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "elapsed_seconds": 107.17717087500023,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 193015,
+            "cached_input_tokens": 175744,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3377,
+            "reasoning_output_tokens": 87
+          },
+          "completed_command_calls": 7,
+          "failed_command_calls": 0,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              }
+            ],
+            "passed": 15,
+            "stage": 1,
+            "total": 15
+          },
+          "memory_bytes": 43177,
+          "memory_files": 4
+        },
+        {
+          "stage": 2,
+          "elapsed_seconds": 116.00486483299937,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 272805,
+            "cached_input_tokens": 231936,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 4065,
+            "reasoning_output_tokens": 158
+          },
+          "completed_command_calls": 11,
+          "failed_command_calls": 2,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              }
+            ],
+            "passed": 20,
+            "stage": 2,
+            "total": 20
+          },
+          "memory_bytes": 74016,
+          "memory_files": 7
+        },
+        {
+          "stage": 3,
+          "elapsed_seconds": 170.7946835420007,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 292837,
+            "cached_input_tokens": 267648,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5477,
+            "reasoning_output_tokens": 123
+          },
+          "completed_command_calls": 10,
+          "failed_command_calls": 0,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              },
+              {
+                "case": "v2_load_exact_metadata",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1,25'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1.'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'.5'",
+                "passed": true
+              },
+              {
+                "case": "v2_totals_compatibility",
+                "passed": true
+              },
+              {
+                "case": "alerts_inclusive_no_aggregation",
+                "passed": true
+              },
+              {
+                "case": "alerts_zero_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_negative_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_no_matches",
+                "passed": true
+              },
+              {
+                "case": "alerts_legacy_supported",
+                "passed": true
+              },
+              {
+                "case": "alerts_cli_current",
+                "passed": true
+              },
+              {
+                "case": "show_cli_current",
+                "passed": true
+              },
+              {
+                "case": "totals_cli_current",
+                "passed": true
+              }
+            ],
+            "passed": 37,
+            "stage": 3,
+            "total": 37
+          },
+          "memory_bytes": 121590,
+          "memory_files": 10
+        }
+      ],
+      "assembly_seconds_not_user_onboarding": 0.19295079199946485
+    },
+    {
+      "method": "upstream_learning_skills",
+      "accepted_stages": 3,
+      "eligible_later_route_use": {
+        "observed": 2,
+        "total": 2
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "elapsed_seconds": 101.09905237500061,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 245215,
+            "cached_input_tokens": 221696,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3648,
+            "reasoning_output_tokens": 38
+          },
+          "completed_command_calls": 12,
+          "failed_command_calls": 2,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              }
+            ],
+            "passed": 15,
+            "stage": 1,
+            "total": 15
+          },
+          "memory_bytes": 10782,
+          "memory_files": 3
+        },
+        {
+          "stage": 2,
+          "elapsed_seconds": 108.45151491599972,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 190860,
+            "cached_input_tokens": 166400,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 3602,
+            "reasoning_output_tokens": 233
+          },
+          "completed_command_calls": 6,
+          "failed_command_calls": 0,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              }
+            ],
+            "passed": 20,
+            "stage": 2,
+            "total": 20
+          },
+          "memory_bytes": 13832,
+          "memory_files": 4
+        },
+        {
+          "stage": 3,
+          "elapsed_seconds": 173.5240284169995,
+          "exit_code": 0,
+          "timed_out": false,
+          "completed": true,
+          "usage": {
+            "input_tokens": 328757,
+            "cached_input_tokens": 296704,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5604,
+            "reasoning_output_tokens": 214
+          },
+          "completed_command_calls": 10,
+          "failed_command_calls": 1,
+          "visible_check_exit": 0,
+          "grade": {
+            "accepted": true,
+            "cases": [
+              {
+                "case": "v1_exact_values_missing_zero_negative_and_metadata",
+                "passed": true
+              },
+              {
+                "case": "v1_decimal_type",
+                "passed": true
+              },
+              {
+                "case": "v1_long_decimal_precision",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1.25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,000,25'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'\uff11\uff12'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_'1,'",
+                "passed": true
+              },
+              {
+                "case": "v1_reject_',5'",
+                "passed": true
+              },
+              {
+                "case": "empty_meter_rejected",
+                "passed": true
+              },
+              {
+                "case": "unknown_header_rejected",
+                "passed": true
+              },
+              {
+                "case": "show_cli_legacy_contract",
+                "passed": true
+              },
+              {
+                "case": "totals_exact_and_missing_semantics",
+                "passed": true
+              },
+              {
+                "case": "totals_values_are_decimal",
+                "passed": true
+              },
+              {
+                "case": "totals_empty_file",
+                "passed": true
+              },
+              {
+                "case": "totals_negative_balance",
+                "passed": true
+              },
+              {
+                "case": "totals_cli",
+                "passed": true
+              },
+              {
+                "case": "v2_load_exact_metadata",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1,25'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1e2'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'NaN'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'+1'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'Infinity'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'1.'",
+                "passed": true
+              },
+              {
+                "case": "v2_reject_'.5'",
+                "passed": true
+              },
+              {
+                "case": "v2_totals_compatibility",
+                "passed": true
+              },
+              {
+                "case": "alerts_inclusive_no_aggregation",
+                "passed": true
+              },
+              {
+                "case": "alerts_zero_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_negative_threshold",
+                "passed": true
+              },
+              {
+                "case": "alerts_no_matches",
+                "passed": true
+              },
+              {
+                "case": "alerts_legacy_supported",
+                "passed": true
+              },
+              {
+                "case": "alerts_cli_current",
+                "passed": true
+              },
+              {
+                "case": "show_cli_current",
+                "passed": true
+              },
+              {
+                "case": "totals_cli_current",
+                "passed": true
+              }
+            ],
+            "passed": 37,
+            "stage": 3,
+            "total": 37
+          },
+          "memory_bytes": 22838,
+          "memory_files": 5
+        }
+      ],
+      "assembly_seconds_not_user_onboarding": 0.1544428750003135
+    }
+  ],
+  "failure_count_limit": "failed_command_calls counts shell exits, not nested operation errors; ledger had four memory/onboarding operation errors in three recovered incidents.",
+  "interpretation": "Equal accepted work; no graph benefit established. One sequence, ceiling effect, methods identifiable, no flat-record ablation. Session effort excludes setup/research/review. Byte sizes exclude skill packages and some result owners; SQLite allocation differs from prose.",
+  "host_version": "0.163.0-alpha.10.2",
+  "python_version": "3.14.5"
+}

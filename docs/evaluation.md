@@ -4,6 +4,11 @@ The runnable demo and tests establish software behavior on synthetic cases.
 They do not establish that users finish work faster or make fewer mistakes.
 No cross-agent productivity benchmark is claimed for this package.
 
+The [frozen three-method pilot](multi-session-comparison.md) found equal accepted
+work and observed later route use, with lower session effort for the map. It does
+not demonstrate a graph advantage. Synthetic fixtures and the original negative
+result are retained.
+
 Use [the skill's learning guide](../skills/project-memory/references/learning.md)
 for the decision cycle. For a project trial, choose task sequences and the primary
 outcome before seeing which condition wins:

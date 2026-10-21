@@ -1,0 +1,18 @@
+{
+  "primary_frozen_at_utc": "2026-10-21T01:13:48.400724+00:00",
+  "primary_original_manifest_sha256": "7bb8397e0e8451db25f19af366972d3310c30d829800643c17e4f6a059b281e1",
+  "secondary_frozen_at_utc": "2026-10-21T01:22:35.793286+00:00",
+  "secondary_original_manifest_sha256": "225628f72259c057bc2adaee8af03c61a1abc20663863a2a0202dfa8abfd5c5d",
+  "note": "Redistributable synthetic inputs copied unchanged. Raw sessions, evaluator reference outputs, account files and third-party packages are excluded.",
+  "files": {
+    "task-3.md": "fb6f58bfb3cddb83ed7c579e0bfb4b254756accc0abab58276da8593691713a1",
+    "fixture.py": "3039a4a361a19234d63e946ce2c287f497410e4d6400b857906c168d589d72de",
+    "grader.py": "f7024e6bc2655e51999402b434ece9b0f15bb57fcbff35d64623bb388b66b9a1",
+    "task-2.md": "b4abf023f7d6458440715a17d00ce05db46bd9eb2180c15a8bcf8c9213cff94c",
+    "task-1.md": "633ebb6338f1d43e5b782203a9b103e125bd30a6f070daf9f16981c7a5514b13",
+    "baseline-map.md": "fa240acd2b3f8c176e2823639b65f46d217455d4e49bf14e4f18efaa61dbfa04",
+    "protocol.md": "19ae79e388b430dc24973b85497a99a8b1c95fd4bf2f5d3e267a9efd183635d3",
+    "probe/probe.py": "1ffccff325f1dfb16d53a10fafb59a222a48cbf85c7d20c94eef8f439ccfe64d",
+    "probe/protocol.md": "f0e952bdfed236490d58862959ed0cdb3cbcb082a659bab4ba8f3bdbff3057ee"
+  }
+}

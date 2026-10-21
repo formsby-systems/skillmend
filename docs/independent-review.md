@@ -105,3 +105,30 @@ retrieval and distributed teamwork are stronger in other tools. Use this where
 the cost of wrong reuse repays capture and revalidation; that tradeoff has not
 been measured in external projects. [Live host checks](host-validation.md) record
 actual Codex behavior and the pending authenticated Claude test separately.
+
+## 0.1.0a4: simplify after a matched trial
+
+Independent agents froze the comparison design, prepared unchanged upstream
+skills, and reviewed all nine original fresh-session traces. All three methods
+accepted 3/3 stages and used the normal verification route in 2/2 later sessions.
+The compact map matched the ledger with less observed session effort. The ledger
+retained audit evidence but showed no unique avoided mistake. Review exposed
+masked memory-operation errors, a frozen-grader type-coverage gap and unequal
+visibility of primary skill activation; all are retained in the
+[comparison](multi-session-comparison.md), not hidden by aggregate passes.
+
+The default skill now uses the existing map. The ledger is optional. A separate
+code reviewer found no blocking findings in the simplification, clearer path
+refusals and relocated installed demo. All 57 unit tests, the repository demo
+and installed demos for both host directories passed. Path refusal codes and
+no-write behavior remain compatible. This does not test Claude inference.
+
+The usefulness verdict remains modest: concise trial discipline can help a project
+that lacks it, but incremental value over good instructions and a map is unproven.
+Do not add complexity without prospectively selected fresh-session evidence.
+
+Independent review of the map-first retake confirmed all three acceptances,
+current-source/skill reads before edits and later route uptake 2/2, without ledger
+creation. It also found added backup-copy storage omitted by the method-store
+metric. The comparison now reports it explicitly; the retake provides no evidence
+of lower upkeep than a map alone.

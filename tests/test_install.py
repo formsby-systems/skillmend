@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +30,20 @@ class InstallationTests(unittest.TestCase):
             self.assertFalse((project / ".project-memory").exists())
             self.assertEqual((project / "AGENTS.md").read_text(), "Existing instructions\n")
             self.assertEqual((project / "CLAUDE.md").read_text(), "Existing instructions\n")
+
+    def test_installed_demo_runs_without_repository_layout_or_project_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            installed = INSTALLER.install("codex", project)
+            demo = Path(installed["destinations"][0]) / "scripts" / "demo.py"
+            completed = subprocess.run([sys.executable, str(demo)], cwd=project,
+                                       text=True, capture_output=True, timeout=60)
+            self.assertEqual(completed.returncode, 0, completed.stderr + completed.stdout)
+            result = json.loads(completed.stdout)
+            self.assertTrue(result["later_test_passed"])
+            self.assertTrue(result["backup_restored"])
+            self.assertFalse((project / ".project-memory").exists())
+            self.assertEqual({p.name for p in project.iterdir()}, {".agents"})
 
     def test_existing_install_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
