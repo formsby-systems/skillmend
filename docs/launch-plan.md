@@ -1,9 +1,8 @@
 # Adoption plan: earn repeat use before chasing stars
 
 Product name: **Skillmend — Project learning for coding agents.** The current
-map-first default follows a [negative graph comparison](multi-session-comparison.md);
-the earlier graph-warning demonstration below remains an optional-runtime example,
-not the central product claim.
+map-first default follows a [negative graph comparison](multi-session-comparison.md).
+The first demonstration should show a small tested procedure and its later use.
 
 This is a proposed launch plan. It does not report a campaign, external testers
 or achieved growth. Publication and outreach require a separate deliberate release.
@@ -33,8 +32,9 @@ work. A generic promise to remember everything is both crowded and untested.
 
 Start with a small proposed target: five unfamiliar testers. Let each bring a
 sanitized or public project, keep their current workflow as the baseline, and
-observe installation, one capture, a restart and a later retrieval. Record time,
-author assistance, incorrect matches and abandoned attempts. Do not turn five
+observe installation, one tested project-owned procedure change, a restart and
+actual use through the normal working route. Use the existing map; do not require
+a new store. Record time, author assistance, missed use and abandoned attempts. Do not turn five
 opinions into a market estimate.
 
 Before a larger launch, seek at least three external projects that voluntarily
@@ -47,16 +47,21 @@ Proposed short video, using only a synthetic project:
 
 | Beat | Screen/action |
 | --- | --- |
-| 0–4 seconds | “Your agent remembers a passing test. The requirement changed.” Show the old sourced record. |
-| 4–12 seconds | Change the actual criterion file. Start a fresh process and query the earlier result. |
-| 12–23 seconds | Show the changed owner and explicit unknown current status. Read the original evidence with `source --text`. |
-| 23–35 seconds | Run the current test, record its actual outcome and lesson, and show the corrected record. |
-| Final frame | “Try the synthetic demo. Then test it on one recurring failure in your project.” Link the repo and disclose alpha limits. |
+| 0–4 seconds | Show a real synthetic failure missed by the project's usual check. |
+| 4–12 seconds | Diagnose the gap and select a small verification-procedure change. |
+| 12–23 seconds | Run the relevant check; preserve the result, conditions and rollback in the existing project files. |
+| 23–35 seconds | Start a fresh session. Show it reading the handoff/current source and actually running the adopted check on the next task. |
+| Final frame | “Try two sessions on the sample project.” Link the README walkthrough and disclose alpha limits. |
 
 Also prepare a two-minute uninterrupted walkthrough and the exact runnable
 fixture. A screen recording must match the released version. Clearly label cuts
 and hypothetical examples. No private project screenshots or inflated performance
 numbers are needed to explain the result.
+
+The [two-session sample](../README.md#try-two-sessions-on-a-sample-project) is an
+executable setup plus agent prompts, not an automated proof of learning. Keep
+the simple-map comparison beside any example. An optional separate ledger demo
+can show changed-source warnings and retained bytes when that is the user's need.
 
 Test three honest angles: changed evidence, a corrected lesson, and resuming work
 after interruption. [Instagram Trial Reels](https://about.fb.com/news/2025/06/inspiring-creativity-that-brings-people-together/)
@@ -87,8 +92,8 @@ around it. The package does not access or publish to social accounts.
 | Stage | Useful evidence |
 | --- | --- |
 | Attention | Native post reach, qualified comments, repo referrals |
-| Trial | Completed installation and first real source-backed result |
-| Activation | Successful retrieval after restart without author assistance |
+| Trial | Completed installation and a tested project-owned procedure change |
+| Activation | A fresh session checks current sources and uses the accepted procedure through the normal route |
 | Retention | Voluntary repeat use on a later eligible decision |
 | Value | Better accepted work or fewer incorrect reuses at tolerable total upkeep |
 | Advocacy | An independently authored example, issue, contribution or recommendation |

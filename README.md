@@ -15,8 +15,9 @@ remains optional for retained source evidence and audit history.
 
 ## Give it to your agent
 
-Requires a host that can read local skill files. The optional scripts require
-Linux/macOS and Python 3.10+ with `sqlite3`; no graph server, API key or telemetry.
+Requires a host that can read local skill files and Python 3.10+ for the included
+installer. The optional ledger requires Linux/macOS with `sqlite3`; no graph
+server, API key or telemetry.
 Your coding agent still needs its normal account access.
 
 ```sh
@@ -26,20 +27,60 @@ python3 tools/install.py --agent codex --project /path/to/your/project
 # Or: --agent claude / --agent both
 ```
 
-Invoke `$project-memory` in Codex or `/project-memory` in Claude Code. The technical
+Open **your target project**, rather than this checkout, and start a new agent
+session after installing. Invoke `$project-memory` in Codex or `/project-memory`
+in Claude Code. The technical
 skill name stays compatible with earlier installs while the product is Skillmend.
 
 ```text
 Use the project-memory skill. Read our existing project map and original evidence.
-Find one demonstrated workflow gap, test the smallest project-owned improvement,
+Look for a demonstrated workflow gap, test the smallest project-owned improvement,
 and put an accepted change on the route the next session actually uses. Preserve
 failed trials, conditions and rollback. Keep the simplest memory method that helps.
+Report when the evidence does not justify a change.
 ```
 
 Installation preserves existing instructions, refuses overwrites and creates no
 memory store. [Compatibility and rollback](docs/compatibility.md) explains ongoing
-routing, upgrades and removal. Codex has real fresh-session tests. Claude's loading
+routing, upgrades and removal. For recurring use, review and merge its short
+routing instruction into the project's existing `AGENTS.md` or `CLAUDE.md`.
+Installation leaves that step to you. Codex has real fresh-session tests. Claude's loading
 behavior is researched; authenticated sessions are deferred, not reported as tested.
+
+## Try two sessions on a sample project
+
+From this checkout, create an isolated synthetic project and install the skill:
+
+```sh
+skillmend_trial="$(mktemp -d)"
+python3 evaluations/multi_session/fixture.py 1 "$skillmend_trial"
+python3 tools/install.py --agent codex --project "$skillmend_trial"
+```
+
+Open the printed project folder in your agent and start with:
+
+```text
+Use $project-memory to complete TASK.md. Preserve the actual results and one useful
+lesson in the existing project files. Test any procedure change and leave a compact
+handoff with its conditions and rollback.
+```
+
+End that conversation. From the Skillmend checkout in the same terminal, supply
+the next task without replacing the agent's code, tests or notes:
+
+```sh
+python3 evaluations/multi_session/fixture.py 2 "$skillmend_trial"
+```
+
+Start a fresh conversation in the same sample folder: “Complete TASK.md using the
+project's working instructions and current evidence. Verify the work and report
+actual results.” Check whether it reads the handoff before editing and runs the
+adopted verification procedure. Merely writing a lesson is not later use.
+
+This is a known synthetic walkthrough, not a new effectiveness benchmark. No
+database is required. The [comparison](docs/multi-session-comparison.md) retains
+the map baseline and negative results. Run these fixture commands only on the
+sample project; use your own existing work owners when adopting the skill.
 
 ## How it works
 

@@ -59,6 +59,17 @@ retrieval or utility benchmark. Inspect the [complete evaluation](evaluation.md)
   further fresh sessions passed the same stages using the revised skill and a
   map without creating a ledger. This known-fixture retake is not held-out evidence.
 
+- The README onboarding walkthrough was exercised in two further fresh Codex CLI
+  sessions using its actual setup and prompts. Original project files persisted;
+  the second prompt did not explicitly invoke the skill. The supplied stages
+  passed 15/15 and 20/20 checks without creating a ledger. This is a known-fixture
+  onboarding check, not a new effectiveness comparison. Independent review
+  confirmed the earlier handoff/current-source reads before edits and adopted
+  check use in the second session. The sample has no Git repository; the CLI test
+  used its isolated non-Git mode. Both sessions attempted unavailable Git status,
+  and one broad source read encountered `__pycache__`. Those tool failures are
+  retained; they did not prevent source inspection or the verified repair.
+
 The first local test environment is macOS with Python 3.14.5. GitHub Actions runs
 the suite and demo on the declared Linux/macOS matrix; inspect the actual Checks
 results for a particular revision. A configured matrix is not evidence of a pass.
