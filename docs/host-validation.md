@@ -41,8 +41,9 @@ location. Version/help and unauthenticated invocation were exercised. Actual
 `claude -p` returned `Not logged in`, exit 1, before model execution, with zero
 reported model input/output tokens. No authenticated Claude workflow has passed.
 The local skill-copy/format checks remain a different, lower evidence level.
-Complete this test after normal Claude account access is available; keep the
-failed attempt in the record.
+The authenticated trial is saved for a later suitable test environment; keep the
+failed attempt in the record. Meanwhile, [official behavior research](host-behavior.md)
+supports expected format compatibility without relabeling it a live pass.
 
 ## Repeat the integration trial
 

@@ -20,6 +20,8 @@ used with another suitable backend; WSL integration has not been separately test
 project-route use and the pending authenticated Claude check. The Codex trial
 establishes observed behavior in that environment, not universal activation or
 productivity improvement.
+[Host behavior research](host-behavior.md) explains why Claude compatibility is
+expected, which loading rules differ, and what the deferred live test must check.
 
 ```sh
 python3 tools/install.py --agent codex --project /path/to/project
