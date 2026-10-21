@@ -98,6 +98,11 @@ Record deployment separately from actual invocation and successful normal use.
 Changes beyond current authorization remain proposed, with the concrete patch
 and missing authorization identified; the trial record grants none.
 
+At an affected action boundary, check the effective input/contract content; an
+unchanged version label does not establish compatibility. Test changed content
+under the same label and valid supported inputs. Intercept costly effects during
+qualification rather than performing them just to test a guard.
+
 For a project claiming automatic agent/subagent integration, test its **actual**
 dispatch, action and closeout callers. A helper that validates an assignment is
 not coverage if normal work bypasses it. Pass only the relevant prior result,
@@ -105,11 +110,30 @@ current conditions and maintained check into a worker brief; inspect the worker'
 actions and accepted outcome. Keep valid unrelated/no-match work possible.
 This package supplies no universal caller adapter or background learner.
 
+Keep the prior-result decision source-bound: distinguish covered work, an
+explicitly different requirement, and unresolved coverage. A missing lesson is
+not a reason to invent one or block otherwise authorized work. Bind the brief
+and closeout to the same recorded decision and evidence; changed or missing
+evidence requires reconciliation. Exercise no-match, changed-source, modified
+receipt and interrupted-retry cases. A retry must not turn an invalid earlier
+decision into permission for new work or silently replay an external effect.
+Legitimate work may change a domain source: preserve the earlier consultation
+and capture its later outcome separately, without renewing current applicability.
+
 If a project adds timeout/fallback routing, exercise that real caller with a
 controlled live-read failure. A readable backup may omit a newly accepted lesson.
 Compare its retained prefix and required coverage, keep historical/current
 authority distinct, and preserve the prior route before a reviewed refresh.
 A successful historical restore alone does not establish learning continuity.
+
+Lesson admission, archive creation and selecting an approved fallback are
+separate effects unless the project's implementation proves otherwise. Preserve
+each completed stage and report partial or uncertain failure accurately. Retain
+the accepted event and prior archive; inspect the actual route before retrying
+the same reviewed operation idempotently. Select only verified replacements; an
+older publication finishing late must not replace a newer approved prefix of the
+same project. Test failure after admission, failed archive/selection, and
+out-of-order completion before claiming an automatic update loop.
 
 ## Observe normal use and decide at the checkpoint
 

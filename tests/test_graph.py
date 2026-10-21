@@ -344,6 +344,32 @@ graph.add({'key':'crash','base':graph.prepare()['base'],'records':[{'type':'less
         self.assertEqual(consultation["consult_id"], record["consult_id"])
         self.assertEqual("local_artifact_not_authenticated_execution", record["evidence_limit"])
 
+    def test_source_change_after_consult_preserves_history_and_truthful_closeout(self):
+        rid = self.add_lesson()
+        original = self.owner.read_bytes()
+        request = {"query": "numeric", "lessons": [rid], "task": "Check numeric sorting on a new fixture",
+                   "outcome": "docs/outcome.json", "key": "consult1", "base": self.graph.prepare()["base"]}
+        consultation = self.graph.consult(**request)
+        before = copy.deepcopy(consultation["snapshot"])
+        self.assertEqual("unchanged", before["records"][0]["freshness"]["state"])
+        self.owner.write_text("The task changed this owner; later reuse needs a fresh check.")
+        artifact = {"consult_id": consultation["consult_id"], "nonce": consultation["nonce"], "lesson_ids": [rid],
+                    "decision": "Run the numeric check", "preconditions": "Current numeric inputs checked",
+                    "result": "Local outcome recorded after the source changed"}
+        (self.root / "docs/outcome.json").write_text(json.dumps(artifact))
+        used = self.graph.use(consultation["consult_id"], [rid], artifact["decision"],
+                              artifact["preconditions"], "docs/outcome.json", "after-change", self.graph.prepare()["base"])
+        self.assertEqual(before, self.graph.explain(consultation["consult_id"])["consult"]["snapshot"])
+        self.assertEqual(consultation, self.graph.consult(**request))
+        current = self.graph.explain(rid)["record"]
+        self.assertEqual("changed", current["freshness"]["state"])
+        self.assertEqual("historical_recheck_required", current["reuse"])
+        self.assertEqual(original, self.graph.source_bytes(current["sources"][0]))
+        outcome = self.graph.explain(used["records"][0])["record"]
+        self.assertEqual(consultation["consult_id"], outcome["consult_id"])
+        self.assertEqual(artifact, json.loads(self.graph.source_bytes(outcome["sources"][0])))
+        self.assertEqual("local_artifact_not_authenticated_execution", outcome["evidence_limit"])
+
     def test_unrelated_old_or_unretrieved_outcomes_cannot_count_as_use(self):
         rid = self.add_lesson()
         (self.root / "docs/old.json").write_text('{"result":"old success"}')

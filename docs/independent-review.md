@@ -152,3 +152,16 @@ the decisions. Raw churn includes harness installation and must exclude that
 when describing user upkeep; evidence CSVs and rollback copies still count.
 The result supports keeping the core short in these cases, not a general benefit
 over a good map or a reason to claim automatic project-wide integration.
+
+## Optional integration acceptance
+
+The improvement reference now makes source-bound decisions, content checks at
+the affected action boundary, valid no-match work, interrupted retries and
+partially completed publication explicit acceptance cases for project adapters.
+Lesson admission and selection of a verified recovery snapshot are separate
+outcomes; successful storage alone does not establish a complete learning loop.
+These are integration criteria, not a bundled adapter, new runtime capability or
+productivity benchmark. The core skill and runtime remain unchanged.
+A synthetic regression also checks that a source changing after consultation
+does not rewrite the saved retrieval or prevent truthful historical closeout;
+current retrieval still requires a fresh applicability check.

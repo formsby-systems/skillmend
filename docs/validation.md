@@ -6,7 +6,7 @@ not a benchmark demonstrating productivity or permanent mistake prevention.
 The follow-up [independent review](independent-review.md) includes a real receipt
 integrity defect found after the first release checks, its repair, the candid
 usability verdict, competing alternatives and remaining false-positive retrieval.
-The current suite has 58 tests, including execution from an installed bundle
+The current suite has 59 tests, including execution from an installed bundle
 without the repository layout. The conservative retrieval rule finds 15/20
 intended lessons in the original set, with 8/8 unrelated queries empty and all
 four known one-word traps rejected. The frozen independent-agent mixed-topic set
