@@ -1,10 +1,10 @@
 # Project Memory Graph
 
-**Give your coding agent a project memory it can check.**
+**See what changed before your agent relies on an old result.**
 
-A portable skill for Codex, Claude Code and other Agent Skills hosts. Preserve
-what failed, what worked, why it mattered, and when it applies—then recover the
-relevant evidence in the next session.
+A portable evidence-checking skill for Codex, Claude Code and other Agent Skills
+hosts. Keep the original evidence behind a result, recover its lesson next
+session, and see which source files changed before reusing it.
 
 Local SQLite. Python standard library. No API keys, graph server or telemetry.
 **Alpha:** useful memory mechanics are testable; productivity gains are not yet
@@ -12,13 +12,14 @@ established.
 
 ## The problem
 
-A new session remembers the map but misses the failed experiment. An old passing
-test is reused after the code changes. A good fix stays buried in chat.
+Your agent remembers a passing test. The code or requirement has changed.
+The old result is still useful history, but it cannot establish a current pass.
 
 Project Memory Graph connects observations, lessons and procedures to captured
 source evidence. It keeps corrections and history, flags changed sources, and
-returns a small task packet. Your project's original requirements, workboard and
-result owners keep their authority.
+returns a small task packet. It can sit alongside an existing memory/workboard;
+the bundled ledger is a small-project option. Concrete integrations with other
+memory services are not included. Your project's original owners keep their authority.
 
 ```mermaid
 flowchart LR
@@ -70,6 +71,20 @@ ongoing use, review and merge the short routing instruction in
 [compatibility and rollback](docs/compatibility.md). Other compatible hosts can
 load `skills/project-memory/`; local Python execution is still required.
 
+## Record a lesson without proposal JSON
+
+After saving an actual result to its existing owner, record one sourced lesson:
+
+```sh
+python3 .agents/skills/project-memory/scripts/remember.py --root "$PWD" --key sorting1 --text "Use a numeric key for numeric score strings; check multi-digit inputs." --source docs/result.md
+python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" query --query "avoid the numeric sorting bug"
+```
+
+Initialize the project once through the skill first; `docs/result.md` must be real
+evidence under an approved directory. The helper saves the original proposal so
+exact retries remain exact. Use a new key for a new result. Advanced claims and
+corrections retain the explicit proposal interface.
+
 ## What you get
 
 - Typed records and explicit relationships, backed by original source captures.
@@ -86,7 +101,8 @@ unproved.
 
 ## Keep expectations precise
 
-This is a small local evidence graph with lexical retrieval. It does not implement
+This is a small local evidence graph with ranked lexical retrieval and labeled
+one-hop relationships. It does not implement
 OWL, general logical inference, embeddings, automatic transcript extraction or
 a distributed multi-agent scheduler. Native memory or one checkpoint file can
 be enough for a small task. Use a richer backend when your actual workload needs
@@ -96,6 +112,11 @@ The runtime is local, but recalled content enters your agent's context and follo
 that host/provider's data handling. Source captures and backups may contain
 sensitive material. Keep them private; do not commit or upload them automatically.
 See [data handling](docs/privacy.md).
+
+The category is established. See [alternatives and fit](docs/alternatives.md) before
+choosing another memory store. Newer code reads original schema-1 alpha stores
+without changing them; those stores are read-only with unverified-receipt warnings.
+There is no automatic format migration or writable recovery promotion.
 
 ## Help make it useful
 

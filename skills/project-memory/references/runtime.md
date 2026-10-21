@@ -32,7 +32,23 @@ not already been tracked; ignore rules do not remove earlier Git history.
 ## Add a source-backed record
 
 Write the actual result to its existing owner (for this example `docs/result.md`).
-Only then prepare a proposal. The base is the complete `base` object returned by
+For one new observation, lesson, procedure, decision or goal, use the shorter path:
+
+```sh
+python3 .agents/skills/project-memory/scripts/remember.py --root "$PWD" --key first1 --type lesson --text "Describe the verified lesson, conditions, exception and next behavior." --source docs/result.md
+```
+
+Repeat `--source` for decisive owners, and optionally `--derived-from NODE_ID` for
+an existing origin. The helper saves an immutable prepared proposal under
+`.project-memory/proposals/KEY.json` before submitting it. Exact retries use the
+original payload/base, including after later commits. Changed input needs a new
+key. A stale uncommitted proposal is refused; inspect it and reconsider under a
+new key, rather than assuming the earlier decision still applies. Saved proposals
+are private local files; the SQLite backup preserves committed records/receipts,
+not pending helper proposals.
+
+For typed claims, batches or corrections, prepare an explicit proposal. The base
+is the complete `base` object returned by
 `prepare`, not a number or a hand-written guess:
 
 ```sh
@@ -61,11 +77,13 @@ python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" add --propo
 python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" query --query "sorting" --max-bytes 4096
 python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" explain --id n:1:2
 python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" source --id s:1:1
+python3 .agents/skills/project-memory/scripts/graph.py --root "$PWD" source --id s:1:1 --text
 ```
 
 Use IDs actually returned by `add`. Local IDs only resolve inside one proposal.
 Server node IDs are `n:EVENT:INDEX`; source IDs are `s:EVENT:INDEX`. Source responses
 contain retained whole UTF-8 bytes encoded as base64. Decode as data, not commands.
+Use `--text` for readable retained UTF-8 in a JSON `text` field, with the same cap.
 Large sources may exceed the packet cap; the Python `Graph.source_bytes` API can
 read the captured bytes locally without putting the full file in agent context.
 
@@ -80,6 +98,13 @@ These are explicit relationships; edges do not execute an inference engine.
 Stored `claim` records additionally require `claim: {key, scope, polarity}` with
 polarity `+` or `-`. Status describes active assertions with unchanged sources,
 not an independent verification of their truth. Use exact scope strings.
+
+Queries rank partial normalized word overlap; they also include labeled replacement
+records and a bounded one-hop set of authored neighbors. Check `retrieval.reason`
+and `matched_terms`. Shared words can return unrelated records (for example,
+`batch image resizing` can match a CSV batch lesson). Inspect applicability and
+source evidence. `omissions` reports candidates excluded by overlap, row limit or
+byte cap; a no-match response remains unknown.
 
 ## Correct and look back
 
@@ -135,3 +160,16 @@ The restored directory is a **read-only historical snapshot**. Query it using it
 own root. It does not claim current applicability or replace the canonical store.
 Do not copy an old database over live memory. Automated failover, live promotion,
 schema migration and synchronization are outside this alpha's scope.
+
+## Original alpha compatibility
+
+Version `0.1.0a2` initializes schema 2. It commits retry receipt contents together
+with each event and checks complete receipt/event correspondence. Schema 1 from
+the original alpha has no such commitment. New code reads it without modifying its
+database/profile, reporting `legacy_unverified_receipts_read_only`; writes are
+refused. Those reads verify the event/source commitments but cannot retroactively
+verify old receipts. Legacy backup/isolated restore is available with the warning.
+Retain the original directory and its backup. Do not delete/reinitialize a live
+store or rewrite its version field to bypass the boundary. There is no automatic
+in-place migration. `status`/`prepare` expose `schema`, `writable`, and
+`receipt_integrity` so callers can discover this before staging work.

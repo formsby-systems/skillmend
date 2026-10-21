@@ -1,7 +1,16 @@
 # Alpha validation
 
-Version: `0.1.0a1`. These are software and workflow checks on synthetic projects,
+Version: `0.1.0a2`. These are software and workflow checks on synthetic projects,
 not a benchmark demonstrating productivity or permanent mistake prevention.
+
+The follow-up [independent review](independent-review.md) includes a real receipt
+integrity defect found after the first release checks, its repair, the candid
+usability verdict, competing alternatives and remaining false-positive retrieval.
+The current suite has 44 tests. Fixed synthetic recall cases improved from 3/20
+to 19/20 intended active lessons in the first five rows, with 8/8 zero-overlap
+negatives empty. Follow-up overlapping-topic challenges still retrieve unrelated
+records; inspect the complete evaluation rather than treating that score as a
+general semantic-retrieval benchmark.
 
 - The unit suite covers source retention and freshness, claims/conflicts, lifecycle
   history, exact replay, optimistic concurrency, a process crash during a write,

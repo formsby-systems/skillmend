@@ -61,7 +61,12 @@ interval reasoning. Recorded event timestamps do not authenticate real-world tim
 Each operation revalidates profile/store project binding, the complete event
 prefix and retained source commitments. Writes acquire SQLite's immediate write
 transaction, check the complete proposed base, validate references and source
-captures, and commit the event, captures and receipt together. Exact payload
+captures, and commit the event, captures and receipt together. Schema 2 places
+the receipt key, request hash and reconstructible body inside the hashed event;
+every read/write checks exact correspondence with the receipt table, including
+missing and orphan rows. Schema-1 receipts cannot be verified retrospectively;
+those original alpha stores remain unchanged and read-only with explicit warnings.
+Exact payload
 replays are resolved before stale-base refusal. A new stale proposal is refused.
 
 The canonical root is the only writer. Copying a database/profile into a different
@@ -79,8 +84,12 @@ same OS user.
 
 ## Retrieval and availability
 
-Retrieval uses exact IDs and case-insensitive lexical terms. Explain returns the
-requested record and adjacent authored edges. Source reads return original bytes.
+Retrieval uses exact IDs and ranked normalized word overlap. Replacement contents
+and one-hop authored neighbors can also appear, with a reason and originating ID.
+This is graph-assisted lexical discovery, not semantic matching or inference.
+Partial overlap may return unrelated records; inspect matched terms and conditions.
+Explain returns the requested record and adjacent authored edges. Source reads
+return original bytes, optionally as readable UTF-8 JSON with `--text`.
 All three CLI responses have a configurable byte cap; oversized indivisible
 explanations/sources fail explicitly. Query omissions set `truncated`.
 

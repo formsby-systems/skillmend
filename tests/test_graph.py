@@ -410,6 +410,173 @@ graph.add({'key':'crash','base':graph.prepare()['base'],'records':[{'type':'less
                                      capture_output=True, timeout=10)
             self.assertEqual(0, checked.returncode, path)
 
+    def test_schema2_receipt_commitments_detect_mutation_deletion_and_orphans(self):
+        proposal = self.proposal([self.lesson()], key="committed")
+        added = self.graph.add(proposal)
+        rid, sid = added["records"][0], "s:1:1"
+        with database(self.graph.db_path) as conn:
+            raw_event = conn.execute("SELECT payload FROM events").fetchone()[0]
+            original = conn.execute("SELECT key,payload_hash,result FROM receipts").fetchone()
+        receipt = json.loads(raw_event)["receipt"]
+        self.assertEqual("committed", receipt["key"])
+        self.assertNotIn("base", receipt["body"])
+        self.assertNotIn("event", receipt["body"])
+        self.assertEqual(added, self.graph.add(proposal))
+        mutations = [
+            ("UPDATE receipts SET result=?", ('{"ok":true,"records":["n:999:1"]}',)),
+            ("UPDATE receipts SET payload_hash=?", ("0" * 64,)),
+            ("UPDATE receipts SET key=?", ("changed-key",)),
+            ("DELETE FROM receipts", ()),
+            ("INSERT INTO receipts VALUES (?,?,?)", ("orphan", "0" * 64, '{"ok":true}')),
+        ]
+        for sql, args in mutations:
+            with self.subTest(sql=sql):
+                with database(self.graph.db_path) as conn:
+                    conn.execute(sql, args)
+                for operation in (self.graph.status, self.graph.prepare, self.graph.query,
+                                  lambda: self.graph.query(asof=0), lambda: self.graph.explain(rid),
+                                  lambda: self.graph.source(sid), lambda: self.graph.source_bytes(sid),
+                                  lambda: self.graph.add(proposal), lambda: self.graph.backup(self.folder / "rejected-backup")):
+                    self.assert_error("integrity_error", operation)
+                self.assertFalse((self.folder / "rejected-backup").exists())
+                with database(self.graph.db_path) as conn:
+                    conn.execute("DELETE FROM receipts")
+                    conn.execute("INSERT INTO receipts VALUES (?,?,?)", original)
+                self.assertEqual(added, self.graph.add(proposal))
+        self.assertEqual("verified", self.graph.status()["receipt_integrity"])
+        self.assertTrue(self.graph.status()["writable"])
+        self.assertEqual(2, self.graph.status()["schema"])
+
+    def test_restore_validates_receipts_even_when_outer_database_hash_matches(self):
+        self.add_lesson()
+        backup = self.folder / "backup"
+        self.graph.backup(backup)
+        with database(backup / "graph.sqlite3") as conn:
+            conn.execute("DELETE FROM receipts")
+        manifest_path = backup / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["database_hash"] = module.digest((backup / "graph.sqlite3").read_bytes())
+        manifest_path.write_text(json.dumps(manifest))
+        self.assert_error("integrity_error", lambda: Graph.restore(self.root, backup, self.folder / "rejected-restore"))
+        self.assertFalse((self.folder / "rejected-restore").exists())
+
+    def make_legacy_fixture(self):
+        """Construct the documented original schema-1 layout and original event shape."""
+        self.add_lesson()
+        profile = json.loads(self.graph.profile_path.read_text())
+        profile["schema"] = 1
+        self.graph.profile_path.write_text(json.dumps(profile))
+        with database(self.graph.db_path) as conn:
+            conn.execute("UPDATE metadata SET value='1' WHERE key='schema'")
+            row = conn.execute("SELECT payload FROM events WHERE seq=1").fetchone()
+            event = json.loads(row[0])
+            event.pop("receipt")
+            raw = module.encoded(event).decode()
+            event_hash = module.digest(module.ZERO_HASH.encode() + raw.encode())
+            conn.execute("UPDATE events SET payload=?, hash=? WHERE seq=1", (raw, event_hash))
+            # Deliberately unverified receipts cannot be authenticated retroactively.
+            conn.execute("UPDATE receipts SET result=?", ('{"ok":true,"unverified":"legacy"}',))
+        return "n:1:1", "s:1:1"
+
+    def test_schema1_is_explicit_read_only_without_modifying_original_bytes(self):
+        rid, sid = self.make_legacy_fixture()
+        original_db = self.graph.db_path.read_bytes()
+        original_profile = self.graph.profile_path.read_bytes()
+        for status in (self.graph.status(), self.graph.prepare()):
+            self.assertEqual(1, status["schema"])
+            self.assertFalse(status["writable"])
+            self.assertEqual("legacy_unverified", status["receipt_integrity"])
+            self.assertEqual("legacy_unverified_receipts_read_only", status["warning"])
+        for result in (self.graph.query("sorting"), self.graph.query("unknownzero", max_bytes=256),
+                       self.graph.explain(rid), self.graph.source(sid)):
+            self.assertEqual("legacy_unverified_receipts_read_only", result["warning"])
+        with self.assertWarnsRegex(RuntimeWarning, "legacy_unverified"):
+            self.assertEqual(self.owner.read_bytes(), self.graph.source_bytes(sid))
+        self.assert_error("read_only_legacy", lambda: self.graph.add(self.proposal([self.lesson()])))
+        self.assert_error("read_only_legacy", lambda: self.consult(rid))
+        self.assert_error("read_only_legacy", lambda: self.graph.use("c:2", [rid], "decision", "preconditions", "docs/outcome.json", "use", self.graph.prepare()["base"]))
+        backup = self.folder / "legacy-backup"
+        self.assertEqual("legacy_unverified", self.graph.backup(backup)["receipt_integrity"])
+        self.assertEqual(original_db, self.graph.db_path.read_bytes())
+        self.assertEqual(original_profile, self.graph.profile_path.read_bytes())
+        # Both original format-1 archives and new backups of schema-1 stores remain readable.
+        manifest_path = backup / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["format"] = 1
+        manifest_path.write_text(json.dumps(manifest))
+        shutil.rmtree(self.root)
+        restored = self.folder / "legacy-restored"
+        result = Graph.restore(self.root, backup, restored)
+        self.assertEqual(1, result["schema"])
+        self.assertFalse(result["writable"])
+        self.assertEqual("legacy_unverified", result["receipt_integrity"])
+        snapshot = Graph(restored)
+        self.assertEqual("historical_only", snapshot.explain(rid)["record"]["freshness"]["state"])
+        self.assertEqual("legacy_unverified_receipts_read_only", snapshot.source(sid)["warning"])
+        self.assertEqual([], snapshot.query(asof=0)["records"])
+        self.assert_error("read_only_legacy", lambda: snapshot.add({"key": "no", "base": result["base"], "records": []}))
+
+    def test_normalized_partial_recall_and_zero_overlap_abstention(self):
+        rid = self.add_lesson()
+        for query in ("sorting", "sort numbers", "Avoid repeating the numeric sorting bug"):
+            result = self.graph.query(query)
+            self.assertEqual(rid, result["records"][0]["id"], query)
+            self.assertEqual("lexical_overlap", result["records"][0]["retrieval"]["reason"])
+            self.assertTrue(result["records"][0]["retrieval"]["matched_terms"])
+        absent = self.graph.query("volcano astronomy")
+        self.assertEqual([], absent["records"])
+        self.assertEqual("zero_overlap", absent["match_reason"])
+        self.assertEqual(1, absent["omissions"]["zero_overlap"])
+        stopwords = self.graph.query("how should I use the")
+        self.assertEqual([], stopwords["records"])
+        self.assertEqual([], self.graph.query("n:100:1")["records"])
+
+    def test_superseded_hit_includes_replacement_and_authored_neighbors_one_hop(self):
+        old = self.graph.add(self.proposal([self.lesson(text="Replace invalid fields with zero in CSV input.")]))["records"][0]
+        new = self.graph.add(self.proposal([self.lesson(local_id="correct", text="CSV parser should reject malformed input explicitly.")],
+                                         changes=[{"action": "supersede", "target": old, "replacement": "correct"}]))["records"][0]
+        for query in ("CSV parser invalid values", "invalid fields"):
+            results = self.graph.query(query)["records"]
+            self.assertIn(old, [r["id"] for r in results])
+            self.assertIn(new, [r["id"] for r in results])
+            corrected = next(r for r in results if r["id"] == new)
+            self.assertEqual("active", corrected["lifecycle"])
+            self.assertIn("reject malformed", corrected["text"])
+        related = self.graph.add(self.proposal([self.lesson(local_id="neighbor", text="Treat empty cells separately.")],
+                                             edges=[{"from": new, "to": "neighbor", "type": "depends_on"}]))["records"][0]
+        far = self.graph.add(self.proposal([self.lesson(local_id="far", text="Downstream unrelated historical note.")],
+                                         edges=[{"from": related, "to": "far", "type": "derived_from"}]))["records"][0]
+        rows = self.graph.query("parser")["records"]
+        linked = next(r for r in rows if r["id"] == related)
+        self.assertEqual("authored_neighbor", linked["retrieval"]["reason"])
+        self.assertEqual("depends_on", linked["retrieval"]["relation"])
+        self.assertNotIn(far, [r["id"] for r in rows])
+        before = self.graph.query("invalid fields", asof=1)["records"]
+        self.assertEqual([old], [r["id"] for r in before])
+        self.assertEqual("active", before[0]["lifecycle"])
+        tiny = self.graph.query("invalid fields", max_bytes=256)
+        self.assertLessEqual(len(module.encoded(tiny)) + 1, 256)
+        self.assertGreater(tiny["omissions"]["byte_cap"], 0)
+        limited = self.graph.query("CSV", limit=1)
+        self.assertTrue(limited["truncated"])
+        self.assertGreater(limited["omissions"]["limit"], 0)
+
+    def test_source_text_is_opt_in_whole_retained_unicode_and_bounded(self):
+        original = "Numeric π values\nUnicode Ω\n"
+        self.owner.write_text(original, encoding="utf-8")
+        self.add_lesson()
+        self.owner.unlink()
+        code, result = self.cli("source", "--id", "s:1:1", "--text")
+        self.assertEqual(0, code)
+        self.assertEqual("utf-8", result["encoding"])
+        self.assertEqual(original, result["text"])
+        self.assertNotIn("bytes", result)
+        self.assertEqual("base64", self.graph.source("s:1:1")["encoding"])
+        self.assert_error("not_found", lambda: self.graph.source("s:1:1", text=True, asof=0))
+        self.owner.write_text("π" * 1000, encoding="utf-8")
+        self.graph.add(self.proposal([self.lesson()]))
+        self.assert_error("packet_too_small", lambda: self.graph.source("s:2:1", text=True, max_bytes=256))
+
     def test_cli_json_round_trip(self):
         code, prepare = self.cli("prepare")
         self.assertEqual(0, code)

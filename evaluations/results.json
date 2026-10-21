@@ -1,0 +1,523 @@
+{
+  "diagnostic_only": true,
+  "fixed_cases_sha256": "920112968c7aaaa1c542911add152dce70d38a12eee5ff9f8d5091ec745c0b36",
+  "observed_on": "2026-10-20",
+  "versions": {
+    "alpha1": {
+      "runtime_sha256": "6785b0a76c35a28d14a794425cf800dd71dfec2369637a23c293dc8a40cc3a20",
+      "diagnostic_only": true,
+      "positive_top5": {
+        "hits": 3,
+        "total": 20
+      },
+      "negative_empty": {
+        "correct": 8,
+        "total": 8
+      },
+      "positive_cases": [
+        {
+          "query": "sorting",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "sort numbers",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Avoid repeating the numeric sorting bug",
+          "expected": "sort_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "Rank 2 and 11 correctly",
+          "expected": "sort_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "Order integer scores rather than strings",
+          "expected": "sort_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "CSV parser invalid values",
+          "expected": "csv_correct",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "prevent accepting bad input in batch import",
+          "expected": "csv_correct",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "invalid fields",
+          "expected": "csv_correct",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "skip empty CSV cells but keep bad data visible",
+          "expected": "csv_correct",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "avoid swallowing garbage in comma-separated imports",
+          "expected": "csv_correct",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "cache key",
+          "expected": "cache_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:5",
+            "n:1:6"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Stop returning another project's cached data",
+          "expected": "cache_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "isolate staging from production cache",
+          "expected": "cache_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "avoid cross project reuse",
+          "expected": "cache_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "Prevent the memoizer mixing tenants",
+          "expected": "cache_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "backup while agents write",
+          "expected": "backup_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "recover old evidence without replacing live memory",
+          "expected": "backup_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "Check the copied snapshot watermark",
+          "expected": "backup_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "restore the project store safely",
+          "expected": "backup_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "Recover a file after deleting its owner",
+          "expected": "backup_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        }
+      ],
+      "negative_cases": [
+        {
+          "query": "translate a poem into Japanese",
+          "empty": true
+        },
+        {
+          "query": "Mars rover battery chemistry",
+          "empty": true
+        },
+        {
+          "query": "iOS push notification certificate",
+          "empty": true
+        },
+        {
+          "query": "payroll withholding for employees",
+          "empty": true
+        },
+        {
+          "query": "ocean salinity measurements",
+          "empty": true
+        },
+        {
+          "query": "guitar chord inversions",
+          "empty": true
+        },
+        {
+          "query": "telescope lens focal length",
+          "empty": true
+        },
+        {
+          "query": "n:999:999",
+          "empty": true
+        }
+      ],
+      "followup_precision_challenges": [
+        {
+          "query": "batch image resizing",
+          "returned_count": 0,
+          "matched_terms": []
+        },
+        {
+          "query": "production music mastering",
+          "returned_count": 0,
+          "matched_terms": []
+        },
+        {
+          "query": "sort constellation stars",
+          "returned_count": 0,
+          "matched_terms": []
+        },
+        {
+          "query": "backup vocals arrangement",
+          "returned_count": 0,
+          "matched_terms": []
+        }
+      ],
+      "limit": "Author-created synthetic set; no semantic recall, human demand or productivity guarantee"
+    },
+    "alpha2": {
+      "runtime_sha256": "f39145c1efc463262a9a93cdb65048b5d90d1901a3ebd3558e46f2c42e1d2230",
+      "diagnostic_only": true,
+      "positive_top5": {
+        "hits": 19,
+        "total": 20
+      },
+      "negative_empty": {
+        "correct": 8,
+        "total": 8
+      },
+      "positive_cases": [
+        {
+          "query": "sorting",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "sort numbers",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Avoid repeating the numeric sorting bug",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Rank 2 and 11 correctly",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Order integer scores rather than strings",
+          "expected": "sort_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:1",
+            "n:1:2"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "CSV parser invalid values",
+          "expected": "csv_correct",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:3",
+            "n:2:1",
+            "n:1:2",
+            "n:1:1"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "prevent accepting bad input in batch import",
+          "expected": "csv_correct",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:3",
+            "n:2:1"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "invalid fields",
+          "expected": "csv_correct",
+          "found_top5": true,
+          "returned_ids": [
+            "n:2:1",
+            "n:1:3"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "skip empty CSV cells but keep bad data visible",
+          "expected": "csv_correct",
+          "found_top5": true,
+          "returned_ids": [
+            "n:2:1",
+            "n:1:3",
+            "n:1:5",
+            "n:1:6"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "avoid swallowing garbage in comma-separated imports",
+          "expected": "csv_correct",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:3",
+            "n:2:1"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "cache key",
+          "expected": "cache_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:5",
+            "n:1:6"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Stop returning another project's cached data",
+          "expected": "cache_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:6",
+            "n:1:5"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "isolate staging from production cache",
+          "expected": "cache_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:5",
+            "n:1:6"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "avoid cross project reuse",
+          "expected": "cache_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:6",
+            "n:1:5"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Prevent the memoizer mixing tenants",
+          "expected": "cache_lesson",
+          "found_top5": false,
+          "returned_ids": [],
+          "truncated": false
+        },
+        {
+          "query": "backup while agents write",
+          "expected": "backup_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:7",
+            "n:1:8"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "recover old evidence without replacing live memory",
+          "expected": "backup_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:8",
+            "n:1:7"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Check the copied snapshot watermark",
+          "expected": "backup_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:8",
+            "n:1:7"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "restore the project store safely",
+          "expected": "backup_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:5",
+            "n:1:6",
+            "n:1:8",
+            "n:1:7"
+          ],
+          "truncated": false
+        },
+        {
+          "query": "Recover a file after deleting its owner",
+          "expected": "backup_lesson",
+          "found_top5": true,
+          "returned_ids": [
+            "n:1:7",
+            "n:1:8"
+          ],
+          "truncated": false
+        }
+      ],
+      "negative_cases": [
+        {
+          "query": "translate a poem into Japanese",
+          "empty": true
+        },
+        {
+          "query": "Mars rover battery chemistry",
+          "empty": true
+        },
+        {
+          "query": "iOS push notification certificate",
+          "empty": true
+        },
+        {
+          "query": "payroll withholding for employees",
+          "empty": true
+        },
+        {
+          "query": "ocean salinity measurements",
+          "empty": true
+        },
+        {
+          "query": "guitar chord inversions",
+          "empty": true
+        },
+        {
+          "query": "telescope lens focal length",
+          "empty": true
+        },
+        {
+          "query": "n:999:999",
+          "empty": true
+        }
+      ],
+      "followup_precision_challenges": [
+        {
+          "query": "batch image resizing",
+          "returned_count": 3,
+          "matched_terms": [
+            [
+              "batch"
+            ],
+            [],
+            []
+          ]
+        },
+        {
+          "query": "production music mastering",
+          "returned_count": 2,
+          "matched_terms": [
+            [
+              "production"
+            ],
+            []
+          ]
+        },
+        {
+          "query": "sort constellation stars",
+          "returned_count": 2,
+          "matched_terms": [
+            [
+              "sort"
+            ],
+            [
+              "sort"
+            ]
+          ]
+        },
+        {
+          "query": "backup vocals arrangement",
+          "returned_count": 2,
+          "matched_terms": [
+            [
+              "backup"
+            ],
+            []
+          ]
+        }
+      ],
+      "limit": "Author-created synthetic set; no semantic recall, human demand or productivity guarantee"
+    }
+  }
+}

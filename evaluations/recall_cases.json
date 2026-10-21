@@ -1,0 +1,52 @@
+{
+  "description": "Synthetic diagnostic queries fixed before the recall repair. Expected lesson IDs are editorial judgments, not an external benchmark.",
+  "records": [
+    {"local_id":"sort_observation","type":"observation","text":"Numeric score strings 2 and 11 were ordered incorrectly by lexical sorting."},
+    {"local_id":"sort_lesson","type":"lesson","text":"Use numeric sort for numeric score strings. Parse numbers before sorting and verify multi-digit scores. Leading-zero identifiers are a counterexample."},
+    {"local_id":"csv_observation","type":"observation","text":"The CSV parser crashed on blank or whitespace-only values in a batch import. Arbitrary nonnumeric text must still be rejected."},
+    {"local_id":"csv_wrong","type":"lesson","text":"Ignore all invalid fields when processing CSV input."},
+    {"local_id":"cache_observation","type":"observation","text":"Two projects shared a cache entry; staging returned production data because the key omitted project identity and environment."},
+    {"local_id":"cache_lesson","type":"lesson","text":"Cache keys must include project identity, schema and environment. Never reuse another project's cached result."},
+    {"local_id":"backup_observation","type":"observation","text":"Copying a database file during active writes did not preserve a consistent snapshot."},
+    {"local_id":"backup_lesson","type":"lesson","text":"Use SQLite online backup to a new isolated destination. Verify the copied snapshot watermark. Restore historical evidence without overwriting live memory."}
+  ],
+  "edges": [
+    {"from":"sort_lesson","to":"sort_observation","type":"derived_from"},
+    {"from":"csv_wrong","to":"csv_observation","type":"derived_from"},
+    {"from":"cache_lesson","to":"cache_observation","type":"derived_from"},
+    {"from":"backup_lesson","to":"backup_observation","type":"derived_from"}
+  ],
+  "correction": {"local_id":"csv_correct","type":"lesson","text":"Ignore whitespace-only or empty fields, but reject nonnumeric nonempty fields in CSV input. Validate values before accepting them."},
+  "positive_queries": [
+    {"query":"sorting","expected":"sort_lesson"},
+    {"query":"sort numbers","expected":"sort_lesson"},
+    {"query":"Avoid repeating the numeric sorting bug","expected":"sort_lesson"},
+    {"query":"Rank 2 and 11 correctly","expected":"sort_lesson"},
+    {"query":"Order integer scores rather than strings","expected":"sort_lesson"},
+    {"query":"CSV parser invalid values","expected":"csv_correct"},
+    {"query":"prevent accepting bad input in batch import","expected":"csv_correct"},
+    {"query":"invalid fields","expected":"csv_correct"},
+    {"query":"skip empty CSV cells but keep bad data visible","expected":"csv_correct"},
+    {"query":"avoid swallowing garbage in comma-separated imports","expected":"csv_correct"},
+    {"query":"cache key","expected":"cache_lesson"},
+    {"query":"Stop returning another project's cached data","expected":"cache_lesson"},
+    {"query":"isolate staging from production cache","expected":"cache_lesson"},
+    {"query":"avoid cross project reuse","expected":"cache_lesson"},
+    {"query":"Prevent the memoizer mixing tenants","expected":"cache_lesson"},
+    {"query":"backup while agents write","expected":"backup_lesson"},
+    {"query":"recover old evidence without replacing live memory","expected":"backup_lesson"},
+    {"query":"Check the copied snapshot watermark","expected":"backup_lesson"},
+    {"query":"restore the project store safely","expected":"backup_lesson"},
+    {"query":"Recover a file after deleting its owner","expected":"backup_lesson"}
+  ],
+  "negative_queries": [
+    "translate a poem into Japanese",
+    "Mars rover battery chemistry",
+    "iOS push notification certificate",
+    "payroll withholding for employees",
+    "ocean salinity measurements",
+    "guitar chord inversions",
+    "telescope lens focal length",
+    "n:999:999"
+  ]
+}

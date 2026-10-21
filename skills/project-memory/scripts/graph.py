@@ -14,9 +14,11 @@ import sqlite3
 import sys
 import time
 import uuid
+import warnings
 
-VERSION = "0.1.0a1"
-SCHEMA = 1
+VERSION = "0.1.0a2"
+SCHEMA = 2
+READABLE_SCHEMAS = {1, 2}
 MAX_SOURCE = 1024 * 1024
 MAX_CAPTURE_TOTAL = 8 * 1024 * 1024
 MAX_PACKET = 65536
@@ -105,6 +107,32 @@ def bounded(result, max_bytes, field="records"):
     return result
 
 
+STOPWORDS = frozenset("a an the is are was were be been being to of for in on at by with from and or as this that it use using can should must do does how why what when please need would".split())
+
+
+def search_terms(value):
+    """Small transparent normalization, not semantic inference or a language model."""
+    terms = set()
+    aliases = {"numeric": "number", "numerical": "number", "parser": "parse", "pars": "parse"}
+    for token in re.findall(r"[^\W_]+", value.casefold()):
+        if token in STOPWORDS:
+            continue
+        if len(token) > 5 and token.endswith("ies"):
+            token = token[:-3] + "y"
+        elif len(token) > 4 and token.endswith("ing"):
+            token = token[:-3]
+            if len(token) > 2 and token[-1] == token[-2]:
+                token = token[:-1]
+        elif len(token) > 4 and token.endswith("ed"):
+            token = token[:-2]
+        elif len(token) > 3 and token.endswith("s") and not token.endswith(("ss", "us")):
+            token = token[:-1]
+        token = aliases.get(token, token)
+        if token and token not in STOPWORDS:
+            terms.add(token)
+    return terms
+
+
 class Graph:
     """Each public operation validates the on-disk identity and full event chain."""
 
@@ -165,7 +193,7 @@ class Graph:
             profile = json.loads(self.profile_path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             fail("invalid_profile", "Cannot read project identity profile")
-        if not isinstance(profile, dict) or profile.get("schema") != SCHEMA or profile.get("root") != str(self.root):
+        if not isinstance(profile, dict) or profile.get("schema") not in READABLE_SCHEMAS or profile.get("root") != str(self.root):
             fail("identity_mismatch", "Profile does not bind this root")
         if profile.get("mode") not in {"canonical", "snapshot"}:
             fail("invalid_profile", "Unknown project mode")
@@ -182,11 +210,30 @@ class Graph:
         if any(meta.get(k) != v for k, v in expected.items()) or meta.get("root") != profile["canonical_root"] or meta.get("mode") != "canonical":
             fail("identity_mismatch", "Store identity does not match project profile")
         previous, count = ZERO_HASH, 0
+        expected_receipts = {}
         for seq, payload, prev, actual in conn.execute("SELECT seq,payload,previous_hash,hash FROM events ORDER BY seq"):
             count += 1
             if seq != count or prev != previous or actual != digest(previous.encode() + payload.encode("utf-8")):
                 fail("integrity_error", "Event prefix is not intact")
+            if profile["schema"] == 2:
+                try:
+                    committed_receipt = json.loads(payload)["receipt"]
+                    if not isinstance(committed_receipt, dict) or set(committed_receipt) != {"key", "payload_hash", "body"}:
+                        raise ValueError()
+                    key, request_hash, body = (committed_receipt[name] for name in ("key", "payload_hash", "body"))
+                    if (not isinstance(key, str) or not key or len(key.encode()) > 256 or key in expected_receipts
+                            or not isinstance(request_hash, str) or not re.fullmatch(r"[0-9a-f]{64}", request_hash)
+                            or not isinstance(body, dict) or set(body) & {"ok", "event", "base"}):
+                        raise ValueError()
+                    result = self._receipt_result(body, profile["project_uuid"], seq, actual)
+                    expected_receipts[key] = (request_hash, encoded(result).decode())
+                except (KeyError, TypeError, ValueError):
+                    fail("integrity_error", "Event receipt commitment is invalid")
             previous = actual
+        if profile["schema"] == 2:
+            actual_receipts = {key: (request_hash, result) for key, request_hash, result in conn.execute("SELECT key,payload_hash,result FROM receipts")}
+            if actual_receipts != expected_receipts:
+                fail("integrity_error", "Receipts do not match the committed event prefix")
         if profile["mode"] == "snapshot" and profile.get("watermark") != {"event_count": count, "prefix_hash": previous}:
             fail("integrity_error", "Snapshot watermark differs from its sealed prefix")
         # Source bytes are part of the event commitment; validate without touching source files.
@@ -208,18 +255,21 @@ class Graph:
     @contextlib.contextmanager
     def _connect(self, write=False):
         profile = self._profile()
-        if write and profile["mode"] != "canonical":
-            fail("read_only_snapshot", "Restored snapshots are historical and cannot write")
+        writable = profile["mode"] == "canonical" and profile["schema"] == SCHEMA
         if not self.db_path.is_file():
             fail("invalid_store", "Project store is missing")
-        conn = sqlite3.connect(self.db_path.as_uri() + ("?mode=rw" if write else "?mode=ro"), uri=True, timeout=10)
+        conn = sqlite3.connect(self.db_path.as_uri() + ("?mode=rw" if write and writable else "?mode=ro"), uri=True, timeout=10)
         try:
             conn.execute("PRAGMA foreign_keys=ON")
-            if write:
+            if write and writable:
                 conn.execute("BEGIN IMMEDIATE")
             else:
                 conn.execute("BEGIN")
             base = self._validate(conn, profile)
+            if write and not writable:
+                if profile["schema"] == 1:
+                    fail("read_only_legacy", "Schema 1 is read-only: legacy receipts are unverified; no automatic upgrade is performed")
+                fail("read_only_snapshot", "Restored snapshots are historical and cannot write")
             yield conn, profile, base
             if write:
                 conn.commit()
@@ -229,13 +279,23 @@ class Graph:
         finally:
             conn.close()
 
+    @staticmethod
+    def _capabilities(profile):
+        result = {"schema": profile["schema"], "writable": profile["schema"] == SCHEMA and profile["mode"] == "canonical",
+                  "receipt_integrity": "verified" if profile["schema"] == 2 else "legacy_unverified"}
+        return {**result, **Graph._legacy_warning(profile)}
+
+    @staticmethod
+    def _legacy_warning(profile):
+        return {"warning": "legacy_unverified_receipts_read_only"} if profile["schema"] == 1 else {}
+
     def prepare(self):
         with self._connect() as (_, profile, base):
-            return {"ok": True, "base": base, "mode": profile["mode"]}
+            return {"ok": True, "base": base, "mode": profile["mode"], **self._capabilities(profile)}
 
     def status(self):
         with self._connect() as (_, profile, base):
-            return {"ok": True, "base": base, "mode": profile["mode"], "goal": profile["goal"], "allow": profile["allow"]}
+            return {"ok": True, "base": base, "mode": profile["mode"], "goal": profile["goal"], "allow": profile["allow"], **self._capabilities(profile)}
 
     def _approved(self, path, profile):
         relative_path(path)
@@ -366,19 +426,56 @@ class Graph:
             fail("invalid_input", "limit must be between 1 and 100")
         packet_limit(max_bytes)
         cutoff = self._cutoff(asof, base)
-        records, _, _ = self._view(conn, cutoff)
+        records, edges, _ = self._view(conn, cutoff)
         records = self._decorate(conn, records, profile)
-        terms = sorted(set(re.findall(r"\w+", query.casefold())))
+        terms = search_terms(query)
+        id_query = bool(re.fullmatch(r"n:[0-9]+:[0-9]+", query))
         scored = []
         for record in records.values():
-            haystack = (record["text"] + " " + encoded(record.get("claim", {})).decode()).casefold()
+            searchable = record["text"] + " " + encoded(record.get("claim", {})).decode()
+            matched = sorted(terms & search_terms(searchable))
             exact = query == record["id"]
-            score = sum(term in haystack for term in terms)
-            if exact or not query or (terms and score == len(terms)):
-                scored.append((0 if exact else 1, -score, record["event"], record["id"], record))
-        scored.sort(key=lambda item: item[:-1])
-        result = bounded({"ok": True, "asof": cutoff, "records": [item[-1] for item in scored[:limit]], "truncated": False}, max_bytes)
-        result["truncated"] = result["truncated"] or len(scored) > limit
+            if exact or not query or (not id_query and matched):
+                reason = "exact_id" if exact else "lexical_overlap" if query else "browse"
+                score = (0 if exact else 1, -len(matched), 0 if record["lifecycle"] == "active" else 1, record["event"], record["id"])
+                scored.append((score, record["id"], {"reason": reason, "matched_terms": matched}))
+        scored.sort(key=lambda item: item[0])
+        # Expand only directly authored links from lexical seeds, never recursively.
+        candidates, chosen = [], set()
+        def include(rid, retrieval):
+            if rid not in chosen:
+                chosen.add(rid)
+                candidates.append({**records[rid], "retrieval": retrieval})
+        for _, rid, retrieval in scored:
+            include(rid, retrieval)
+            replacement = records[rid].get("replacement")
+            if replacement in records:
+                include(replacement, {"reason": "replacement", "matched_terms": [], "via": rid, "relation": "supersedes"})
+        # Direct matches and corrections take precedence over other authored neighbors.
+        for _, rid, _ in scored:
+            for edge in edges:
+                if rid in (edge["from"], edge["to"]):
+                    neighbor = edge["to"] if edge["from"] == rid else edge["from"]
+                    include(neighbor, {"reason": "authored_neighbor", "matched_terms": [], "via": rid, "relation": edge["type"]})
+        # These counts describe omissions without echoing an arbitrarily large query.
+        result = {"ok": True, "asof": cutoff, "records": [], "truncated": False,
+                  "omissions": {"zero_overlap": len(records) - len(chosen), "limit": max(0, len(candidates) - limit), "byte_cap": 0},
+                  **self._legacy_warning(profile)}
+        if not candidates:
+            result["match_reason"] = "id_not_found" if id_query else "zero_overlap" if terms else "no_search_terms" if query else "empty_graph"
+        eligible = candidates[:limit]
+        result["omissions"]["byte_cap"] = len(eligible)
+        result["truncated"] = bool(result["omissions"]["limit"] or eligible)
+        for record in eligible:
+            result["records"].append(record)
+            result["omissions"]["byte_cap"] -= 1
+            result["truncated"] = bool(result["omissions"]["limit"] or result["omissions"]["byte_cap"])
+            if len(encoded(result)) + 1 > max_bytes:
+                result["records"].pop()
+                result["omissions"]["byte_cap"] += 1
+                result["truncated"] = True
+        if len(encoded(result)) + 1 > max_bytes:
+            fail("packet_too_small", "Retrieval metadata does not fit the packet cap")
         return result
 
     def query(self, query="", limit=20, max_bytes=8192, asof=None):
@@ -391,7 +488,8 @@ class Graph:
             cutoff = self._cutoff(asof, base)
             records, edges, consults = self._view(conn, cutoff)
             if record_id in consults:
-                result = {"ok": True, "asof": cutoff, "consult": consults[record_id]}
+                consultation = {key: value for key, value in consults[record_id].items() if key != "receipt"}
+                result = {"ok": True, "asof": cutoff, "consult": consultation, **self._legacy_warning(profile)}
                 if len(encoded(result)) + 1 > max_bytes:
                     fail("packet_too_small", "Consultation does not fit the packet cap")
                 return result
@@ -400,43 +498,52 @@ class Graph:
             records = self._decorate(conn, records, profile)
             related = [edge for edge in edges if record_id in (edge["from"], edge["to"])]
             # One atomic explanation; never present a cropped record as complete.
-            result = {"ok": True, "asof": cutoff, "record": records[record_id], "edges": related}
+            result = {"ok": True, "asof": cutoff, "record": records[record_id], "edges": related, **self._legacy_warning(profile)}
             if len(encoded(result)) + 1 > max_bytes:
                 fail("packet_too_small", "Explanation does not fit the packet cap")
             return result
 
-    def source(self, source_id, max_bytes=8192, asof=None):
+    def source(self, source_id, max_bytes=8192, asof=None, text=False):
         packet_limit(max_bytes)
-        with self._connect() as (conn, _, base):
+        with self._connect() as (conn, profile, base):
             cutoff = self._cutoff(asof, base)
             row = conn.execute("SELECT event,path,bytes,hash FROM sources WHERE id=? AND event<=?", (source_id, cutoff)).fetchone()
             if row is None:
                 fail("not_found", "Source does not exist at this prefix")
             event, path, data, sha = row
+            content = {"encoding": "utf-8", "text": data.decode("utf-8")} if text else {"encoding": "base64", "bytes": base64.b64encode(data).decode("ascii")}
             result = {"ok": True, "id": source_id, "event": event, "path": path, "hash": sha,
-                      "encoding": "base64", "bytes": base64.b64encode(data).decode("ascii"), "historical": True}
+                      **content, "historical": True, **self._legacy_warning(profile)}
             if len(encoded(result)) + 1 > max_bytes:
                 fail("packet_too_small", "Whole source does not fit the packet cap; use source_bytes API")
             return result
 
     def source_bytes(self, source_id, asof=None):
         """Retained bytes API, still identity-checked. Up to MAX_SOURCE bytes."""
-        with self._connect() as (conn, _, base):
+        with self._connect() as (conn, profile, base):
             cutoff = self._cutoff(asof, base)
             row = conn.execute("SELECT bytes FROM sources WHERE id=? AND event<=?", (source_id, cutoff)).fetchone()
             if row is None:
                 fail("not_found", "Source does not exist at this prefix")
+            if profile["schema"] == 1:
+                warnings.warn("legacy_unverified_receipts_read_only", RuntimeWarning, stacklevel=2)
             return row[0]
+
+    @staticmethod
+    def _receipt_result(body, project_uuid, seq, event_hash):
+        return {**body, "ok": True, "event": seq,
+                "base": {"project_uuid": project_uuid, "event_count": seq, "prefix_hash": event_hash}}
 
     def _append(self, conn, base, event, captured, key, payload_hash, result):
         seq = base["event_count"] + 1
         event["captured_sources"] = [{"id": sid, "event": seq, "path": path, "hash": digest(data)} for sid, path, data in captured]
+        event["receipt"] = {"key": key, "payload_hash": payload_hash, "body": result}
         raw = encoded(event).decode("utf-8")
         sha = digest(base["prefix_hash"].encode() + raw.encode("utf-8"))
         conn.execute("INSERT INTO events VALUES (?,?,?,?)", (seq, raw, base["prefix_hash"], sha))
         for sid, path, data in captured:
             conn.execute("INSERT INTO sources VALUES (?,?,?,?,?)", (sid, seq, path, data, digest(data)))
-        result.update({"ok": True, "event": seq, "base": {"project_uuid": base["project_uuid"], "event_count": seq, "prefix_hash": sha}})
+        result = self._receipt_result(result, base["project_uuid"], seq, sha)
         conn.execute("INSERT INTO receipts VALUES (?,?,?)", (key, payload_hash, encoded(result).decode()))
         return result
 
@@ -636,7 +743,7 @@ class Graph:
                         "profile": profile, "watermark": {"event_count": copied["event_count"], "prefix_hash": copied["prefix_hash"]},
                         "database_hash": digest((target / "graph.sqlite3").read_bytes())}
             (target / "manifest.json").write_bytes(encoded(manifest) + b"\n")
-            return {"ok": True, "target": str(target), "watermark": manifest["watermark"]}
+            return {"ok": True, "target": str(target), "watermark": manifest["watermark"], **self._capabilities(profile)}
 
     @classmethod
     def restore(cls, root, backup, destination):
@@ -653,7 +760,7 @@ class Graph:
             profile = manifest["profile"]
         except (OSError, ValueError, KeyError, TypeError):
             fail("invalid_backup", "Backup manifest is missing or malformed")
-        if manifest.get("format") != SCHEMA or profile.get("root") != expected_root or profile.get("canonical_root") != expected_root or profile.get("mode") != "canonical":
+        if manifest.get("format") not in READABLE_SCHEMAS or profile.get("schema") not in READABLE_SCHEMAS or profile.get("root") != expected_root or profile.get("canonical_root") != expected_root or profile.get("mode") != "canonical":
             fail("identity_mismatch", "Archived profile does not bind the explicitly supplied original root")
         if (backup / "graph.py").is_symlink() or digest((backup / "graph.py").read_bytes()) != manifest.get("code_hash"):
             fail("integrity_error", "Archived runtime hash does not match its manifest")
@@ -689,7 +796,7 @@ class Graph:
             (directory / "project.json").write_bytes(encoded(restored) + b"\n")
         finally:
             source.close()
-        return {"ok": True, "root": str(target), "mode": "snapshot", "base": cls(target).prepare()["base"]}
+        return {"ok": True, "root": str(target), "mode": "snapshot", "base": cls(target).prepare()["base"], **cls._capabilities(restored)}
 
 
 class JsonArgumentParser(argparse.ArgumentParser):
@@ -714,6 +821,7 @@ def parser():
     for name in ("explain", "source"):
         command = commands.add_parser(name)
         command.add_argument("--id", required=True)
+    commands.choices["source"].add_argument("--text", action="store_true", help="Return retained UTF-8 text instead of base64")
     for command in (query, commands.choices["explain"], commands.choices["source"]):
         command.add_argument("--asof", type=int)
         command.add_argument("--max-bytes", type=int, default=8192)
@@ -765,8 +873,10 @@ def main(argv=None):
             result = graph.add(read_json(args.proposal))
         elif cmd == "query":
             result = graph.query(args.query, args.limit, args.max_bytes, args.asof)
-        elif cmd in {"source", "explain"}:
-            result = getattr(graph, cmd)(args.id, args.max_bytes, args.asof)
+        elif cmd == "source":
+            result = graph.source(args.id, args.max_bytes, args.asof, text=args.text)
+        elif cmd == "explain":
+            result = graph.explain(args.id, args.max_bytes, args.asof)
         elif cmd in {"consult", "use"}:
             base = read_json(args.base)
             if not isinstance(base, dict):

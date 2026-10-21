@@ -1,0 +1,9 @@
+{
+  "description": "Follow-up lexical-overlap challenges added after the recall repair. These are editorial relevance judgments, not part of the fixed original recall set.",
+  "queries": [
+    "batch image resizing",
+    "production music mastering",
+    "sort constellation stars",
+    "backup vocals arrangement"
+  ]
+}
