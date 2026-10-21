@@ -16,7 +16,7 @@ the next decision.
 | Lesson | What interpretation should change a later decision, under which conditions? |
 | Procedure | Which reusable steps and verification obligations were documented? |
 | Typed edge | How did the author connect these records? |
-| Consultation and use | Was a selected lesson retrieved before a later outcome artifact? |
+| Consultation and use | Was a selected lesson or procedure retrieved before a later outcome artifact? |
 | Lifecycle event | Which record was retracted or superseded, and when? |
 
 Records and edges are explicit authored data. `supports` is an asserted evidence
@@ -84,10 +84,14 @@ same OS user.
 
 ## Retrieval and availability
 
-Retrieval uses exact IDs and ranked normalized word overlap. Replacement contents
-and one-hop authored neighbors can also appear, with a reason and originating ID.
+Retrieval uses exact IDs and ranked normalized word overlap. Multi-term discovery
+requires two distinct terms in one record; single-term discovery requires one.
+This is lexical abstention, with an explicit precision/recall tradeoff.
+Replacement contents stay beside their matched superseded record and one-hop
+authored neighbors can also appear, with a reason and originating ID.
 This is graph-assisted lexical discovery, not semantic matching or inference.
-Partial overlap may return unrelated records; inspect matched terms and conditions.
+Even two-term overlap may return unrelated records; inspect matched terms, the
+match/context role and conditions. Relevant paraphrases can be missed.
 Explain returns the requested record and adjacent authored edges. Source reads
 return original bytes, optionally as readable UTF-8 JSON with `--text`.
 All three CLI responses have a configurable byte cap; oversized indivisible
@@ -103,10 +107,11 @@ as unknown. A historical restore cannot establish current applicability.
 
 ## Learning and recovery
 
-Consultation records the actual bounded query and selected active lesson IDs,
+Consultation records the actual bounded query and selected active lesson/procedure IDs,
 reserving an outcome path that does not yet exist. A later use captures an artifact
 binding that consultation, nonce, exact lesson list, decision, preconditions and
-reported result. It cannot authenticate execution or prove causal benefit.
+reported result. The `--record`/`--lesson` aliases preserve existing wire fields
+and receipt replay. It cannot authenticate execution or prove causal benefit.
 
 Backup uses SQLite's online backup, checks the copied prefix and integrity, and
 records a manifest with its watermark. Restore creates a new read-only historical

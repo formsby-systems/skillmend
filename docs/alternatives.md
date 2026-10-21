@@ -15,12 +15,22 @@ products were not installed or benchmarked end to end.
 | [Graph Memory Starter](https://github.com/Glitch-Cat-Club/graph-memory-starter) | Lightweight SQLite graph and prompt integration with source-document pointers and recursive retrieval. The inspected recall path does not re-read current source bytes. |
 | [Second-brain-audit](https://github.com/coleam00/skills/tree/main/.claude/skills/second-brain-audit) | A portable workflow already audits stale claims against newer evidence without requiring another store. Source freshness is not a new problem discovered by this package. |
 | [Graphify](https://github.com/Graphify-Labs/graphify) | A broad, queryable graph over code and documents, with multi-host skill installation. Its corpus mapping and extraction scope differ from this small, explicitly authored evidence ledger. |
+| [Self-improvement / self-healing skills](https://github.com/pskoett/pskoett-ai-skills/tree/47dc16a191d10c35a9c71203a65bb00752c79f94/skills/self-improvement) | Close workflow overlap: verified fix handoffs, recurring-pattern promotion into project instructions or skills, and context maintenance with authority, invalidation triggers and revalidation. Generic learning-to-skill promotion is already available. |
+| [Browser Harness](https://github.com/browser-use/browser-harness) | An execution harness that creates reusable helpers while doing browser work, with a protected core and editable workspace. Better aligned with autonomous browser execution; a different operational scope from this evidence ledger. |
 
 Our positioning hypothesis is narrower: **recover the earlier decision, inspect
 its original evidence, and see which source owners changed before relying on it.**
 The standard-library runtime and committed evidence history may be useful for
 that workflow. This is a combination observed among the inspected alternatives,
 not proof that no equivalent tool exists.
+
+The improvement route extends that hypothesis to a project-owned procedure:
+retain the baseline and contrary evidence, test the real consumer, preserve an
+exact rollback, and observe later eligible use. These are workflow instructions;
+the scaffold does not enforce acceptance or activate the procedure. Other tools
+already teach self-improvement. The distinction to test is whether this package's
+evidence and applicability checks make resulting procedures safer to reuse at a
+reasonable upkeep cost, rather than whether it can write another skill file.
 
 The niche can also be absorbed by other tools. For example,
 [Claude-Mem issue 4943](https://github.com/thedotmack/claude-mem/issues/4943)
@@ -33,3 +43,18 @@ larger service when automatic capture, semantic retrieval, teamwork or remote
 storage matter more. Evaluate this skill where stale evidence and reconstruction
 regularly cause costly mistakes. No comparative productivity advantage has been
 demonstrated.
+
+## What the independent trial actually found
+
+A separate agent chose a URL-path decoder failure, authored and ran a regression
+check, then recorded a later use. Original evidence retention, source-change
+detection and consultation/outcome bindings worked. Natural paraphrase retrieval
+missed a relevant lesson, and a query about an explicit exception returned it.
+An omitted dependency was invisible to freshness checking; a harmless comment
+also caused `changed`. These are material usability limits even though they
+match the documented whole-file and author-selected-source model.
+
+The durable behavioral improvement was the regression check. The graph retained
+its evidence; it did not create, invoke or enforce that check. Favor a compact
+handoff or an existing memory service when it provides the same useful outcome
+with less work. Alternatives were inspected, not run in a comparative benchmark.

@@ -6,8 +6,8 @@ standard-library `sqlite3` module. It calls no model APIs and uses no hosted gra
 
 | Host | Project installation | Invocation | Evidence level |
 | --- | --- | --- | --- |
-| Codex | `.agents/skills/project-memory/` | `$project-memory` | Official format/path reviewed; installer and CLI tested |
-| Claude Code | `.claude/skills/project-memory/` | `/project-memory` | Official format/path reviewed; installer and CLI tested |
+| Codex | `.agents/skills/project-memory/` | `$project-memory` | Real fresh-session synthetic workflow tested; see trace review below |
+| Claude Code | `.claude/skills/project-memory/` | `/project-memory` | Installer/runtime checked; live attempt stopped before inference because no account was signed in |
 | Other Agent Skills hosts | Host-specific skill directory | Host-specific | Common format; individual integration untested |
 
 This table does not claim fresh live sessions in every host. Automatic selection
@@ -15,6 +15,11 @@ depends on the host and its context. Explicit invocation is the first-run fallba
 Machine-local installation is not automatically available in cloud sessions.
 Native Windows source capture is unsupported in this alpha. The workflow can be
 used with another suitable backend; WSL integration has not been separately tested.
+
+[Live host validation](host-validation.md) separates explicit invocation, later
+project-route use and the pending authenticated Claude check. The Codex trial
+establishes observed behavior in that environment, not universal activation or
+productivity improvement.
 
 ```sh
 python3 tools/install.py --agent codex --project /path/to/project

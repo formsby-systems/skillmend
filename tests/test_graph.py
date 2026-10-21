@@ -292,6 +292,64 @@ graph.add({'key':'crash','base':graph.prepare()['base'],'records':[{'type':'less
         self.assert_error("use_mismatch", lambda: self.graph.use(consult["consult_id"], ["n:99:1"], "decision", "checked", "docs/outcome.json", "use", self.graph.prepare()["base"]))
         self.assertEqual(2, self.graph.prepare()["base"]["event_count"])
 
+    def test_mixed_procedure_lesson_cli_aliases_preserve_binding_and_replay(self):
+        receipt = self.graph.add(self.proposal([
+            self.lesson(local_id="lesson"),
+            self.lesson(local_id="procedure", type="procedure", text="Numeric comparison: parse values, sort, then verify negatives."),
+        ]))
+        selected = [receipt["record_ids"]["procedure"], receipt["record_ids"]["lesson"]]
+        consult_base = self.folder / "consult-base.json"
+        consult_base.write_text(json.dumps(self.graph.prepare()))
+        arguments = ("consult", "--query", "numeric", "--task", "Verify numeric procedure",
+                     "--outcome", "docs/mixed.json", "--key", "mixed-consult", "--base", str(consult_base))
+        code, consultation = self.cli(*arguments, "--record", selected[0], "--lesson", selected[1])
+        self.assertEqual(0, code)
+        saved = self.graph.explain(consultation["consult_id"])["consult"]
+        self.assertEqual(selected, saved["lessons"])
+        self.assertEqual({"lesson", "procedure"}, {r["type"] for r in saved["snapshot"]["records"]})
+        artifact = {"consult_id": consultation["consult_id"], "nonce": consultation["nonce"], "lesson_ids": selected,
+                    "decision": "Follow comparison procedure", "preconditions": "Finite numeric values",
+                    "result": "Negative and multi-digit fixtures passed"}
+        outcome = self.root / "docs/mixed.json"
+        outcome.write_text(json.dumps(artifact))
+        # Alias spelling does not change the persisted payload, even after the outcome exists.
+        self.assertEqual((0, consultation), self.cli(*arguments, "--lesson", selected[0], "--record", selected[1]))
+        use_base = self.folder / "use-base.json"
+        use_base.write_text(json.dumps(self.graph.prepare()))
+        use_arguments = ("use", "--consult", consultation["consult_id"], "--decision", artifact["decision"],
+                         "--preconditions", artifact["preconditions"], "--outcome", "docs/mixed.json",
+                         "--key", "mixed-use", "--base", str(use_base))
+        for field, wrong in (("nonce", "wrong"), ("lesson_ids", list(reversed(selected))),
+                             ("consult_id", "c:999"), ("decision", "Different action"), ("preconditions", "Unchecked")):
+            outcome.write_text(json.dumps({**artifact, field: wrong}))
+            code, error = self.cli(*use_arguments, "--record", selected[0], "--record", selected[1])
+            self.assertEqual(1, code, field)
+            self.assertEqual("invalid_outcome", error["error"]["code"], field)
+        outcome.write_text(json.dumps(artifact))
+        code, error = self.cli(*use_arguments, "--record", selected[1], "--record", selected[0])
+        self.assertEqual(1, code)
+        self.assertEqual("use_mismatch", error["error"]["code"])
+        code, used = self.cli(*use_arguments, "--record", selected[0], "--lesson", selected[1])
+        self.assertEqual(0, code)
+        self.assertEqual(selected, self.graph.explain(used["records"][0])["record"]["lesson_ids"])
+        outcome.unlink()
+        self.assertEqual((0, used), self.cli(*use_arguments, "--lesson", selected[0], "--record", selected[1]))
+        self.assertEqual(3, self.graph.prepare()["base"]["event_count"])
+
+    def test_consult_refuses_wrong_types_inactive_and_unretrieved_procedures(self):
+        records = [self.lesson(local_id=kind, type=kind) for kind in ("observation", "goal", "decision", "procedure")]
+        records.append(self.lesson(local_id="claim", type="claim", claim={"key": "numeric", "scope": "fixture", "polarity": "+"}))
+        ids = self.graph.add(self.proposal(records))["record_ids"]
+        for kind in ("observation", "goal", "decision", "claim"):
+            self.assert_error("lesson_not_retrieved", lambda: self.consult(ids[kind]))
+        procedure = ids["procedure"]
+        self.assert_error("lesson_not_retrieved", lambda: self.consult(procedure, query="unrelated astronomy"))
+        self.assert_error("lesson_not_retrieved", lambda: self.graph.consult(
+            "numeric", [procedure], "Task", "docs/outcome.json", "small", self.graph.prepare()["base"], max_bytes=256))
+        self.graph.add(self.proposal(changes=[{"action": "retract", "target": procedure}]))
+        self.assert_error("lesson_not_retrieved", lambda: self.consult(procedure))
+        self.assertEqual(2, self.graph.prepare()["base"]["event_count"])
+
     def test_backup_restore_without_original_root_and_retained_sources(self):
         rid = self.add_lesson()
         sid = self.graph.explain(rid)["record"]["sources"][0]
@@ -560,6 +618,76 @@ graph.add({'key':'crash','base':graph.prepare()['base'],'records':[{'type':'less
         limited = self.graph.query("CSV", limit=1)
         self.assertTrue(limited["truncated"])
         self.assertGreater(limited["omissions"]["limit"], 0)
+
+    def test_longer_queries_abstain_on_one_word_without_combining_unrelated_records(self):
+        receipt = self.graph.add(self.proposal([
+            self.lesson(local_id="garden", text="Maintain orchard irrigation valves."),
+            self.lesson(local_id="music", text="Check recording microphone gain."),
+        ]))
+        for query in ("orchard microphone", "orchard astronomy", "recording satellite telemetry"):
+            result = self.graph.query(query)
+            self.assertEqual([], result["records"], query)
+            self.assertEqual("insufficient_overlap", result["match_reason"])
+            self.assertGreater(result["omissions"]["insufficient_overlap"], 0)
+            self.assertFalse(result["truncated"])
+        rid = receipt["record_ids"]["garden"]
+        for query in ("orchard", "orchard irrigation", rid):
+            self.assertEqual(rid, self.graph.query(query)["records"][0]["id"])
+        self.assertEqual("exact_id", self.graph.query(rid)["records"][0]["retrieval"]["reason"])
+        self.assertEqual("id_not_found", self.graph.query("n:999:999")["match_reason"])
+        self.assertEqual(2, len(self.graph.query()["records"]))
+
+    def test_direct_matches_rank_before_labeled_context_and_keep_their_role(self):
+        receipt = self.graph.add(self.proposal([
+            self.lesson(local_id="first", text="Silver orchard."),
+            self.lesson(local_id="rare", text="Silver greenhouse."),
+            self.lesson(local_id="context", text="Orchard inspection schedule."),
+        ], edges=[{"from": "first", "to": "rare", "type": "depends_on"},
+                  {"from": "rare", "to": "context", "type": "derived_from"}]))
+        ids = receipt["record_ids"]
+        result = self.graph.query("silver orchard greenhouse")
+        rows = result["records"]
+        self.assertEqual([ids["rare"], ids["first"], ids["context"]], [r["id"] for r in rows])
+        self.assertEqual(["match", "match", "context"], [r["retrieval"]["role"] for r in rows])
+        self.assertEqual(2, rows[0]["retrieval"]["required_terms"])
+        self.assertEqual(["orchard"], rows[2]["retrieval"]["matched_terms"])
+        self.assertEqual(ids["rare"], rows[2]["retrieval"]["via"])
+        limited = self.graph.query("silver orchard greenhouse", limit=1)
+        self.assertEqual(ids["rare"], limited["records"][0]["id"])
+        self.assertEqual(2, limited["omissions"]["limit"])
+
+    def test_consult_keeps_actual_bounded_context_and_rejects_weak_matches(self):
+        receipt = self.graph.add(self.proposal([
+            self.lesson(local_id="observation", type="observation", text="Turbine bearing overheated."),
+            self.lesson(local_id="lesson", text="Inspect lubricant supply before restarting equipment."),
+        ], edges=[{"from": "lesson", "to": "observation", "type": "derived_from"}]))
+        rid = receipt["record_ids"]["lesson"]
+        self.assert_error("lesson_not_retrieved", lambda: self.consult(rid, query="lubricant melodies"))
+        self.assert_error("lesson_not_retrieved", lambda: self.graph.consult(
+            "turbine bearing", [rid], "Inspect before restart", "docs/outcome.json", "small", self.graph.prepare()["base"], max_bytes=256))
+        self.assertEqual(1, self.graph.prepare()["base"]["event_count"])
+        consultation = self.consult(rid, query="turbine bearing")
+        context = next(row for row in consultation["snapshot"]["records"] if row["id"] == rid)
+        self.assertEqual("context", context["retrieval"]["role"])
+        self.assertEqual([], context["retrieval"]["matched_terms"])
+        self.assertEqual(consultation["snapshot"], self.graph.explain(consultation["consult_id"])["consult"]["snapshot"])
+
+    def test_correction_stays_beside_seed_when_direct_matches_exceed_limit(self):
+        old = self.graph.add(self.proposal([self.lesson(text="Amber queue retry.")]))["records"][0]
+        replacement = self.graph.add(self.proposal(
+            [self.lesson(local_id="replacement", text="Reset the driver.")],
+            changes=[{"action": "supersede", "target": old, "replacement": "replacement"}]))["records"][0]
+        self.graph.add(self.proposal([
+            self.lesson(local_id=f"noise{i}", text=f"Queue retry observation {i}.") for i in range(25)
+        ]))
+        result = self.graph.query("amber queue retry", max_bytes=65536)
+        self.assertEqual([old, replacement], [row["id"] for row in result["records"][:2]])
+        self.assertEqual("superseded", result["records"][0]["lifecycle"])
+        self.assertEqual("context", result["records"][1]["retrieval"]["role"])
+        self.assertEqual(old, result["records"][1]["retrieval"]["via"])
+        self.assertEqual(7, result["omissions"]["limit"])
+        self.assertTrue(result["truncated"])
+        self.assertEqual("active", self.graph.query("amber queue retry", asof=1)["records"][0]["lifecycle"])
 
     def test_source_text_is_opt_in_whole_retained_unicode_and_bounded(self):
         original = "Numeric π values\nUnicode Ω\n"

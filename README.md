@@ -1,12 +1,14 @@
 # Project Memory Graph
 
-**See what changed before your agent relies on an old result.**
+**Turn project results into tested procedures your next agent can reuse.**
 
-A portable evidence-checking skill for Codex, Claude Code and other Agent Skills
-hosts. Keep the original evidence behind a result, recover its lesson next
-session, and see which source files changed before reusing it.
+A project-specific learning workflow for Codex, Claude Code and other Agent Skills
+hosts. Inspect what failed, preserve the evidence, test a better working procedure,
+and put it on the route the next agent actually uses. A small evidence graph helps
+recover earlier lessons and see which source files changed before reusing them.
 
-Local SQLite. Python standard library. No API keys, graph server or telemetry.
+Local SQLite. Python standard library. No graph server or telemetry. The memory
+runtime needs no API key; your coding agent still needs its normal account access.
 **Alpha:** useful memory mechanics are testable; productivity gains are not yet
 established.
 
@@ -30,7 +32,13 @@ flowchart LR
     U --> L
 ```
 
-The skill teaches the learning workflow. The bundled runtime makes records,
+The skill teaches the learning workflow. It can improve a project-owned skill,
+check, reference or harness through a bounded trial: retain a baseline, declare
+what would disprove the proposed improvement, test the normal entrypoint, and
+keep or withdraw it with an exact rollback. Deployment, invocation and observed
+benefit are tracked separately. Use your existing work and memory owners first.
+
+The bundled runtime makes records,
 relationships and source captures persistent. This is external memory, not model
 training or a promise that an agent can never repeat a mistake.
 
@@ -59,11 +67,13 @@ python3 tools/install.py --agent claude --project /path/to/your/project
 Then invoke `$project-memory` in Codex or `/project-memory` in Claude Code:
 
 ```text
-Use the project-memory skill to inspect this project's goal, current evidence and
-existing memory workflow. Set up the smallest useful project knowledge graph if
-one is needed. Preserve our current work owners. Show what is known, what failed,
-which lessons apply now, and what remains unknown. Verify recovery before relying
-on it. Capture only selected nonsecret evidence.
+Use the project-memory skill to inspect this project's goal, current work owners,
+evidence, memory and agent procedures. Find one demonstrated recurring gap. Use
+our existing systems where they fit. Propose and test the smallest project-owned
+procedure, skill or harness change, with a baseline, falsifier and rollback.
+Preserve failed trials and put an accepted change on the actual invocation route.
+Distinguish installation, real use and observed benefit. Capture only selected
+nonsecret evidence; verify recovery before relying on new memory.
 ```
 
 The installer refuses overwrites and leaves existing instructions intact. For
@@ -87,6 +97,7 @@ corrections retain the explicit proposal interface.
 
 ## What you get
 
+- A project improvement workflow: diagnose, research, test, route, observe, revise.
 - Typed records and explicit relationships, backed by original source captures.
 - Project identity checks, bounded retrieval and visible source freshness.
 - Conflicts, append-only corrections and historical views.
@@ -94,7 +105,8 @@ corrections retain the explicit proposal interface.
 - A learning workflow that connects earlier evidence to a later observed result.
 
 Read [the runtime guide](skills/project-memory/references/runtime.md) for commands
-and examples, [architecture](docs/architecture.md) for semantics and limits, and
+and examples, [the improvement workflow](skills/project-memory/references/improvement.md)
+for changing project procedures, [architecture](docs/architecture.md) for semantics and limits, and
 [research](docs/research.md) for the evidence behind the design.
 See [validation](docs/validation.md) for what was actually checked and what remains
 unproved.
@@ -102,7 +114,9 @@ unproved.
 ## Keep expectations precise
 
 This is a small local evidence graph with ranked lexical retrieval and labeled
-one-hop relationships. It does not implement
+one-hop relationships. Multi-term discovery deliberately requires more than one
+matching term; relevant paraphrases can still be missed. Exact IDs and focused
+artifact/error terms are useful fallbacks. It does not implement
 OWL, general logical inference, embeddings, automatic transcript extraction or
 a distributed multi-agent scheduler. Native memory or one checkpoint file can
 be enough for a small task. Use a richer backend when your actual workload needs
@@ -114,7 +128,11 @@ sensitive material. Keep them private; do not commit or upload them automaticall
 See [data handling](docs/privacy.md).
 
 The category is established. See [alternatives and fit](docs/alternatives.md) before
-choosing another memory store. Newer code reads original schema-1 alpha stores
+choosing another memory store. Generic self-improvement guidance is also widely
+available. Our narrower hypothesis is that source checks, retained contrary
+evidence, reversible procedure trials and verified later use are useful together.
+No comparative productivity advantage has been demonstrated.
+Newer code reads original schema-1 alpha stores
 without changing them; those stores are read-only with unverified-receipt warnings.
 There is no automatic format migration or writable recovery promotion.
 

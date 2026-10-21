@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Memory"
-  short_description: "Evidence-backed memory for project decisions"
-  default_prompt: "Use $project-memory to recover this project's progress and applicable lessons from original evidence."
+  short_description: "Evidence-backed project learning and procedure trials"
+  default_prompt: "Use $project-memory to inspect this project's evidence and workflow, recover relevant lessons, and test one bounded project-owned improvement with rollback."

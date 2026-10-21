@@ -1,16 +1,17 @@
 # Alpha validation
 
-Version: `0.1.0a2`. These are software and workflow checks on synthetic projects,
+Version: `0.1.0a3`. These are software and workflow checks on synthetic projects,
 not a benchmark demonstrating productivity or permanent mistake prevention.
 
 The follow-up [independent review](independent-review.md) includes a real receipt
 integrity defect found after the first release checks, its repair, the candid
 usability verdict, competing alternatives and remaining false-positive retrieval.
-The current suite has 44 tests. Fixed synthetic recall cases improved from 3/20
-to 19/20 intended active lessons in the first five rows, with 8/8 zero-overlap
-negatives empty. Follow-up overlapping-topic challenges still retrieve unrelated
-records; inspect the complete evaluation rather than treating that score as a
-general semantic-retrieval benchmark.
+The current suite has 56 tests. The conservative retrieval rule finds 15/20
+intended lessons in the original set, with 8/8 unrelated queries empty and all
+four known one-word traps rejected. The frozen independent-agent mixed-topic set
+finds 6/8 intended records with 2/4 unrelated queries empty. This is a documented
+precision/recall tradeoff from the previous 19/20 rule, not a general semantic
+retrieval or utility benchmark. Inspect the [complete evaluation](evaluation.md).
 
 - The unit suite covers source retention and freshness, claims/conflicts, lifecycle
   history, exact replay, optimistic concurrency, a process crash during a write,
@@ -36,11 +37,23 @@ general semantic-retrieval benchmark.
 - The skill passes the skill-creator frontmatter validator. The installer is
   checked for separate host directories, preserved instructions, refusal of
   overwrites and symlink destinations, and dry-run behavior.
+- Four real fresh Codex CLI sessions exercised learning, later evidence retrieval,
+  a tested project-owned procedure, normal instruction routing, rollback and
+  bound procedure reuse. Independent review inspected trace order and reran tests.
+  A real invocation exposed the lesson-only consultation gap; the repaired runtime
+  accepts retrieved active procedures, preserves aliases/replays, and passed a
+  final fresh-host check. See [live host validation](host-validation.md) for exact
+  conditions, development-version caveats and the unauthenticated Claude failure.
+- The improvement workflow also passed a separate agent-operated forward trial:
+  real synthetic decoder failure, preserved-route negative control, scoped fix,
+  exact rollback and later ordinary entrypoint. The optional scaffold is not an
+  execution harness. It refuses known instruction paths and reports custom host
+  activation as unchecked; no new memory store is required by this workflow.
 
 The first local test environment is macOS with Python 3.14.5. GitHub Actions runs
 the suite and demo on the declared Linux/macOS matrix; inspect the actual Checks
 results for a particular revision. A configured matrix is not evidence of a pass.
-Fresh Claude Code activation, other hosts, WSL, large-scale workloads, hard I/O
+Authenticated Claude Code activation, other hosts, WSL, large-scale workloads, hard I/O
 deadlines, semantic source sufficiency, malicious same-user resistance and causal
 productivity benefits have not been established.
 

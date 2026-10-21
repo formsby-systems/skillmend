@@ -1,12 +1,47 @@
 #!/usr/bin/env python3
 """Report recall on a fixed synthetic set; a completed run is not a pass claim."""
 import argparse
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+
+
+def evaluate_heldout(module):
+    """Independent-agent synthetic queries frozen before either runtime was run."""
+    raw = (HERE / "heldout_retrieval.json").read_bytes()
+    cases = json.loads(raw)
+    with tempfile.TemporaryDirectory(prefix="mixed-topic-evaluation-") as temporary:
+        root = Path(temporary).resolve()
+        (root / "docs").mkdir()
+        (root / "docs/evidence.md").write_text(json.dumps(cases["records"]), encoding="utf-8")
+        module.Graph.init(root, "Exercise independent mixed-topic synthetic queries", ["docs"])
+        graph = module.Graph(root)
+        receipt = graph.add({"key": "seed", "base": graph.prepare()["base"],
+                             "records": [{**row, "sources": ["docs/evidence.md"]} for row in cases["records"]],
+                             "edges": cases["edges"]})
+        names = {rid: name for name, rid in receipt["record_ids"].items()}
+        positive, negative = [], []
+        for case in cases["positive_queries"]:
+            result = graph.query(case["query"], limit=5, max_bytes=16384)
+            returned = [names[row["id"]] for row in result["records"]]
+            positive.append({**case, "found_top5": case["expected"] in returned,
+                             "returned": returned, "truncated": result["truncated"],
+                             "retrieval": [row.get("retrieval", {}) for row in result["records"]]})
+        for query in cases["negative_queries"]:
+            result = graph.query(query, limit=5, max_bytes=16384)
+            negative.append({"query": query, "empty": not result["records"],
+                             "returned": [names[row["id"]] for row in result["records"]],
+                             "truncated": result["truncated"],
+                             "retrieval": [row.get("retrieval", {}) for row in result["records"]]})
+        return {"cases_sha256": hashlib.sha256(raw).hexdigest(),
+                "positive_top5": {"hits": sum(row["found_top5"] for row in positive), "total": len(positive)},
+                "negative_empty": {"correct": sum(row["empty"] for row in negative), "total": len(negative)},
+                "positive_cases": positive, "negative_cases": negative,
+                "limit": "Independent agent authored synthetic cases before seeing the rule; no external or human benchmark"}
 
 
 def evaluate(runtime):
@@ -52,6 +87,7 @@ def evaluate(runtime):
                 "negative_empty": {"correct": empty, "total": len(negative)},
                 "positive_cases": positive, "negative_cases": negative,
                 "followup_precision_challenges": challenge_results,
+                "heldout_mixed_topics": evaluate_heldout(module),
                 "limit": "Author-created synthetic set; no semantic recall, human demand or productivity guarantee"}
 
 

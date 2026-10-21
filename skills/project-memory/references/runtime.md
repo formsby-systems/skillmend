@@ -99,12 +99,20 @@ Stored `claim` records additionally require `claim: {key, scope, polarity}` with
 polarity `+` or `-`. Status describes active assertions with unchanged sources,
 not an independent verification of their truth. Use exact scope strings.
 
-Queries rank partial normalized word overlap; they also include labeled replacement
-records and a bounded one-hop set of authored neighbors. Check `retrieval.reason`
-and `matched_terms`. Shared words can return unrelated records (for example,
-`batch image resizing` can match a CSV batch lesson). Inspect applicability and
-source evidence. `omissions` reports candidates excluded by overlap, row limit or
-byte cap; a no-match response remains unknown.
+Queries rank normalized word overlap. Multi-term queries need two distinct
+matching terms in one record; a one-term query needs one. Exact IDs and empty-query
+browsing remain available. This conservative rule trades recall for fewer weak
+matches; paraphrases can be missed and two shared terms can still be unrelated.
+After a miss, try a distinctive artifact/error term, a known exact ID or a bounded
+browse. Check original evidence and applicability before reuse.
+
+Replacements stay beside their matched superseded record. Other one-hop authored
+neighbors follow direct matches and corrections. Check `retrieval.role` (`match`,
+`context`, `browse`), `reason`, `matched_terms` and the context's `via` ID/relation.
+Authored context does not independently match or establish agreement.
+`omissions` separates zero/insufficient overlap, row-limit and byte-cap exclusions;
+a no-match response remains unknown. The repository's evaluation guide retains
+the complete diagnostic results and observed misses.
 
 ## Correct and look back
 
@@ -132,16 +140,25 @@ at their original owner; never repeat an external action merely to fill memory.
 ## Record actual use
 
 Before acting, save `prepare` output to a private JSON file. Run `consult` with
-`--query`, one or more `--lesson` IDs, `--task`, a **new absent** `--outcome` path,
-`--key` and `--base FILE`. The selected lessons must actually appear in the bounded
-query. Preserve the returned consultation ID and nonce.
+`--query`, one or more `--record` IDs, `--task`, a **new absent** `--outcome` path,
+`--key` and `--base FILE`. Each selected record must be an active `lesson` or
+`procedure` that actually appears in the bounded query. Mixed selections are
+supported; observations, claims and other record types cannot be selected.
+Preserve the returned consultation ID and nonce.
 
 After the task, its outcome owner writes that reserved JSON artifact containing
 `consult_id`, `nonce`, `lesson_ids`, `decision`, `preconditions`, and a nonempty
 `result`. Include the actual test/run evidence too. Run `use` with matching
-`--consult`, `--lesson`, `--decision`, `--preconditions`, `--outcome`, a new key and
+`--consult`, `--record`, `--decision`, `--preconditions`, `--outcome`, a new key and
 a newly prepared base file. This creates a sourced use record. The repository's
 `tools/demo.py` is a complete executable example.
+
+`--lesson` remains an equivalent alias for `--record` on both commands. Keep the
+same selected IDs in the same order for consultation, outcome and use. The Python
+argument and stored event field retain the name `lessons`; outcome artifacts and
+use records retain `lesson_ids`, including procedure IDs. These legacy names and
+the `lesson_not_retrieved` refusal code are retained for compatibility with
+existing callers, stores and exact receipt replays. There is no schema migration.
 
 The checks bind a local artifact to a prior retrieval. They cannot prove independent
 authorship, execution, that the preconditions were actually checked, or that memory
@@ -163,7 +180,7 @@ schema migration and synchronization are outside this alpha's scope.
 
 ## Original alpha compatibility
 
-Version `0.1.0a2` initializes schema 2. It commits retry receipt contents together
+Version `0.1.0a3` retains schema 2. It commits retry receipt contents together
 with each event and checks complete receipt/event correspondence. Schema 1 from
 the original alpha has no such commitment. New code reads it without modifying its
 database/profile, reporting `legacy_unverified_receipts_read_only`; writes are

@@ -16,7 +16,7 @@ import time
 import uuid
 import warnings
 
-VERSION = "0.1.0a2"
+VERSION = "0.1.0a3"
 SCHEMA = 2
 READABLE_SCHEMAS = {1, 2}
 MAX_SOURCE = 1024 * 1024
@@ -430,16 +430,28 @@ class Graph:
         records = self._decorate(conn, records, profile)
         terms = search_terms(query)
         id_query = bool(re.fullmatch(r"n:[0-9]+:[0-9]+", query))
+        # One shared word in a longer query is too weak to seed graph expansion.
+        # This is a lexical abstention rule, not a confidence or relevance estimate.
+        required = min(2, len(terms))
+        record_terms = {rid: search_terms(record["text"] + " " + encoded(record.get("claim", {})).decode())
+                        for rid, record in records.items()}
+        frequencies = {}
+        for words in record_terms.values():
+            for word in words:
+                frequencies[word] = frequencies.get(word, 0) + 1
+        matches = {rid: sorted(terms & words) for rid, words in record_terms.items()}
         scored = []
         for record in records.values():
-            searchable = record["text"] + " " + encoded(record.get("claim", {})).decode()
-            matched = sorted(terms & search_terms(searchable))
+            matched = matches[record["id"]]
             exact = query == record["id"]
-            if exact or not query or (not id_query and matched):
+            if exact or not query or (not id_query and matched and len(matched) >= required):
                 reason = "exact_id" if exact else "lexical_overlap" if query else "browse"
-                score = (0 if exact else 1, -len(matched), 0 if record["lifecycle"] == "active" else 1, record["event"], record["id"])
-                scored.append((score, record["id"], {"reason": reason, "matched_terms": matched}))
+                rarity = sum(1 / frequencies[word] for word in matched)
+                score = (0 if exact else 1, -len(matched), -rarity, 0 if record["lifecycle"] == "active" else 1, record["event"], record["id"])
+                scored.append((score, record["id"], {"role": "match" if query else "browse", "reason": reason,
+                                                    "matched_terms": matched, "required_terms": required}))
         scored.sort(key=lambda item: item[0])
+        direct_retrieval = {rid: retrieval for _, rid, retrieval in scored}
         # Expand only directly authored links from lexical seeds, never recursively.
         candidates, chosen = [], set()
         def include(rid, retrieval):
@@ -448,21 +460,29 @@ class Graph:
                 candidates.append({**records[rid], "retrieval": retrieval})
         for _, rid, retrieval in scored:
             include(rid, retrieval)
+            # Keep a correction beside its seed even when many other seeds match.
+            # If it also matches directly, retain its own lexical explanation.
             replacement = records[rid].get("replacement")
             if replacement in records:
-                include(replacement, {"reason": "replacement", "matched_terms": [], "via": rid, "relation": "supersedes"})
+                include(replacement, direct_retrieval.get(replacement, {
+                    "role": "context", "reason": "replacement", "matched_terms": matches[replacement],
+                    "via": rid, "relation": "supersedes"}))
         # Direct matches and corrections take precedence over other authored neighbors.
         for _, rid, _ in scored:
             for edge in edges:
                 if rid in (edge["from"], edge["to"]):
                     neighbor = edge["to"] if edge["from"] == rid else edge["from"]
-                    include(neighbor, {"reason": "authored_neighbor", "matched_terms": [], "via": rid, "relation": edge["type"]})
+                    include(neighbor, {"role": "context", "reason": "authored_neighbor", "matched_terms": matches[neighbor],
+                                       "via": rid, "relation": edge["type"]})
         # These counts describe omissions without echoing an arbitrarily large query.
         result = {"ok": True, "asof": cutoff, "records": [], "truncated": False,
-                  "omissions": {"zero_overlap": len(records) - len(chosen), "limit": max(0, len(candidates) - limit), "byte_cap": 0},
+                  "omissions": {"zero_overlap": sum(not matches[rid] for rid in records if rid not in chosen),
+                                "insufficient_overlap": sum(bool(matches[rid]) for rid in records if rid not in chosen),
+                                "limit": max(0, len(candidates) - limit), "byte_cap": 0},
                   **self._legacy_warning(profile)}
         if not candidates:
-            result["match_reason"] = "id_not_found" if id_query else "zero_overlap" if terms else "no_search_terms" if query else "empty_graph"
+            result["match_reason"] = ("id_not_found" if id_query else "insufficient_overlap" if any(matches.values())
+                                      else "zero_overlap" if terms else "no_search_terms" if query else "empty_graph")
         eligible = candidates[:limit]
         result["omissions"]["byte_cap"] = len(eligible)
         result["truncated"] = bool(result["omissions"]["limit"] or eligible)
@@ -667,11 +687,11 @@ class Graph:
             else:
                 fail("outcome_exists", "Consultation requires a new, absent outcome artifact path")
             if not isinstance(lessons, list) or not lessons or len(lessons) > 16 or len(set(lessons)) != len(lessons):
-                fail("invalid_input", "Consult must name 1–16 unique lesson IDs")
+                fail("invalid_input", "Consult must name 1–16 unique lesson or procedure IDs")
             snapshot = self._query(conn, profile, actual, query, 100, max_bytes)
             results = {record["id"]: record for record in snapshot["records"]}
-            if any(rid not in results or results[rid]["type"] != "lesson" or results[rid]["lifecycle"] != "active" for rid in lessons):
-                fail("lesson_not_retrieved", "Every selected lesson must appear as an active lesson in the actual bounded retrieval")
+            if any(rid not in results or results[rid]["type"] not in {"lesson", "procedure"} or results[rid]["lifecycle"] != "active" for rid in lessons):
+                fail("lesson_not_retrieved", "Every selected record must appear as an active lesson or procedure in the actual bounded retrieval")
             cid = f"c:{actual['event_count'] + 1}"
             event = {"kind": "consult", "id": cid, "nonce": uuid.uuid4().hex, "task": task, "outcome": outcome,
                      "lessons": lessons, "query": query, "snapshot": snapshot, "retrieved_base": actual, "time_ns": time.time_ns()}
@@ -692,7 +712,7 @@ class Graph:
             if consult is None:
                 fail("unknown_consult", "Consultation does not exist in this project")
             if lessons != consult["lessons"] or outcome != consult["outcome"]:
-                fail("use_mismatch", "Use must bind the exact consulted lesson list and reserved outcome path")
+                fail("use_mismatch", "Use must bind the exact consulted lesson/procedure list and reserved outcome path")
             text_value(decision, "decision")
             text_value(preconditions, "preconditions")
             data = self._read_file(outcome, profile)
@@ -834,7 +854,8 @@ def parser():
     use.add_argument("--decision", required=True)
     use.add_argument("--preconditions", required=True)
     for command in (consult, use):
-        command.add_argument("--lesson", action="append", required=True)
+        command.add_argument("--lesson", "--record", dest="lesson", action="append", required=True,
+                             help="Selected lesson or procedure ID; repeat for each record")
         command.add_argument("--outcome", required=True)
         command.add_argument("--key", required=True)
         command.add_argument("--base", required=True, help="JSON file containing prepare output or its base field")

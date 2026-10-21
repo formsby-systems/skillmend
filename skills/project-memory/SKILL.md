@@ -1,6 +1,6 @@
 ---
 name: project-memory
-description: Build and use an evidence-backed project knowledge graph across coding sessions. Use for recovering project progress, investigating repeated failures, preserving successful procedures, correcting stale memory, or recording meaningful outcomes. Connect lessons to original evidence and current project conditions.
+description: Build and use an evidence-backed project knowledge graph across coding sessions. Use for recovering project progress, investigating repeated failures, preserving successful procedures, correcting stale memory, recording meaningful outcomes, or testing project-specific improvements to skills, procedures and checks. Connect lessons and procedures to original evidence and current project conditions.
 license: MIT
 ---
 
@@ -58,16 +58,20 @@ an exact retry uses that original proposal. Use the full proposal interface for
 typed claims, batches and lifecycle changes. A stale pending proposal still needs
 reconsideration; the helper does not silently rebase it.
 
-For an actual reuse, consult the lesson **before** acting and bind the later result
-to that consultation. Do not fabricate a use receipt retroactively. The runtime
-can check local receipt bindings; it cannot establish causal improvement or
+For an actual reuse, consult the lesson or procedure **before** acting and bind the later result
+to that consultation. Record separately whether the decisive original source and
+procedure were consulted before action; a graph retrieval does not establish that.
+Do not fabricate a use receipt retroactively. The runtime can check local receipt
+bindings; it cannot establish causal improvement or
 independent authorship. Count misses, justified exceptions and negative outcomes.
 
 Correct mistakes through superseding or retracting records, preserving what was
 known earlier. Do not treat a later summary as automatically more authoritative.
-Promote a recurring, verified lesson into an appropriate project check or tested
-procedure when that removes the demonstrated failure. Do not rewrite global
-instructions, permissions or unrelated skills as a side effect.
+When a demonstrated result warrants changing a project skill, procedure, check or
+harness, follow [the improvement workflow](references/improvement.md). It defines
+a bounded trial, actual consumer route, regression checks, rollback and later
+normal-use measurement. Improve the existing project-owned procedure under its
+authority; do not rewrite global instructions, permissions or unrelated skills.
 
 ## Handoff and evaluation
 

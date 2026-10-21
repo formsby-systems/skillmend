@@ -1,0 +1,31 @@
+{
+  "records": [
+    {"local_id":"civil_time","type":"lesson","text":"For recurring local calendar appointments, preserve the named time zone and wall-clock hour. Adding 24 hours to a UTC timestamp shifts appointments across daylight-saving transitions. Verify a date on each side of the transition."},
+    {"local_id":"deploy_bundle","type":"lesson","text":"When a browser keeps displaying old frontend assets after deployment, verify the served bundle digest and invalidate the CDN entry. A successful build log does not establish that the new bundle is being served."},
+    {"local_id":"csv_ids","type":"lesson","text":"When importing CSV customer account identifiers, preserve leading zeros by treating the field as text. Numeric conversion corrupts identifiers such as 00427. This rule does not apply to quantities used in arithmetic."},
+    {"local_id":"image_scale","type":"lesson","text":"For batch photograph resizing, compute one scale factor from the bounding box and preserve the original aspect ratio. Independent width and height scaling stretches portraits. Verify a landscape and a portrait image."},
+    {"local_id":"db_rollback","type":"lesson","text":"When a database transaction fails halfway through an inventory transfer, roll back the entire transfer. Updating the source stock without the destination stock creates an inconsistent balance. Retry only the complete transaction."},
+    {"local_id":"job_retry","type":"lesson","text":"For background email delivery retries, use a durable idempotency key for each intended message. A worker timeout can occur after delivery; blindly retrying the send can produce duplicate notifications."},
+    {"local_id":"sheet_empty","type":"lesson","text":"In spreadsheet averages, distinguish missing observations from measured zero values. Replacing blank cells with zero lowers the computed mean. Preserve missingness unless the reporting definition explicitly requires zero."},
+    {"local_id":"cache_locale","type":"lesson","text":"For rendered page caches, include the locale in the cache key. Sharing a key between languages returns the wrong translation even when the underlying document is current. Verify two locales in alternating order."},
+    {"local_id":"test_isolation","type":"lesson","text":"If a test passes alone but fails in the full suite, inspect shared mutable fixtures and restore process environment changes after each test. Random test ordering can expose hidden state dependencies."},
+    {"local_id":"price_adjustment","type":"lesson","text":"For historical equity return calculations, use a consistently adjusted stock-price series around splits and dividends. Combining adjusted and raw closing prices creates artificial jumps. Keep the data vendor and adjustment convention explicit."}
+  ],
+  "edges": [],
+  "positive_queries": [
+    {"query":"Our weekly meeting moved an hour after the clocks changed. What did we learn?","expected":"civil_time"},
+    {"query":"The release succeeded but visitors still see yesterday's JavaScript. What should I check?","expected":"deploy_bundle"},
+    {"query":"Import customer account numbers without losing their initial zeros","expected":"csv_ids"},
+    {"query":"Resize a folder of portrait photos without making faces wider","expected":"image_scale"},
+    {"query":"Warehouse transfer failed after reducing source stock but before crediting destination stock","expected":"db_rollback"},
+    {"query":"The mail worker timed out; is retrying delivery safe?","expected":"job_retry"},
+    {"query":"Why did replacing missing spreadsheet measurements with zeros reduce the average?","expected":"sheet_empty"},
+    {"query":"A test is green in isolation but red when all tests run together","expected":"test_isolation"}
+  ],
+  "negative_queries": [
+    "What is the best stock photograph provider for the marketing page?",
+    "Create a calendar image showing the quarterly inventory balance",
+    "How should we price translation services for a customer account?",
+    "Which email subject line improves newsletter open rates?"
+  ]
+}

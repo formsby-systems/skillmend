@@ -15,9 +15,10 @@ Three copies of one report are one observation. Frequency alone establishes
 neither truth nor ability. Do not invent a numerical confidence or agent rating.
 
 For each eligible decision, record whether relevant memory was retrieved before
-the action, whether its preconditions were checked, what action changed, and
-the actual outcome. A consulted lesson with a successful result is an observed
-reuse, not proof that memory caused the success or prevented a mistake.
+the action, whether the decisive original source and procedure were consulted
+before action, whether preconditions were checked, what action changed, and the
+actual outcome. Retrieval and source/procedure consultation are distinct events.
+A consulted lesson with a successful result is an observed reuse, not proof that memory caused the success or prevented a mistake.
 
 Evaluate a small set of representative task sequences chosen before seeing the
 results. Compare a compact source-linked handoff, the same evidence in flat
@@ -29,3 +30,12 @@ Retain timeouts and unknown outcomes. Avoid publishing private evidence.
 
 Use findings to keep, simplify or revise the workflow. Increasing graph size or
 adding more lessons is not itself progress toward the project's goal.
+
+For an active change to a project skill, workflow or harness, use
+[the improvement workflow](improvement.md). Keep candidate deployment, actual
+normal invocation, and observed benefit separate. Count eligible exposures and
+misses; zero exposure and synthetic checks establish no real-use improvement.
+Record source snapshots and stale fallback gaps. Inspect maintenance health before
+manual refresh, and include that maintenance cost in the checkpoint decision.
+Retain rejected trials and withdraw changes whose overhead has no observed benefit
+within the agreed trial budget.

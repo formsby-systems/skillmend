@@ -1,0 +1,1170 @@
+{
+  "diagnostic_only": true,
+  "observed_on": "2026-10-21",
+  "policy": "At least two normalized terms per record for multi-term queries; one-term queries remain exploratory.",
+  "fixed_cases_sha256": "920112968c7aaaa1c542911add152dce70d38a12eee5ff9f8d5091ec745c0b36",
+  "baseline": {
+    "runtime_sha256": "f39145c1efc463262a9a93cdb65048b5d90d1901a3ebd3558e46f2c42e1d2230",
+    "diagnostic_only": true,
+    "positive_top5": {
+      "hits": 19,
+      "total": 20
+    },
+    "negative_empty": {
+      "correct": 8,
+      "total": 8
+    },
+    "positive_cases": [
+      {
+        "query": "sorting",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "sort numbers",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Avoid repeating the numeric sorting bug",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Rank 2 and 11 correctly",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Order integer scores rather than strings",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "CSV parser invalid values",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:3",
+          "n:2:1",
+          "n:1:2",
+          "n:1:1"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "prevent accepting bad input in batch import",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:3",
+          "n:2:1"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "invalid fields",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:2:1",
+          "n:1:3"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "skip empty CSV cells but keep bad data visible",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:2:1",
+          "n:1:3",
+          "n:1:5",
+          "n:1:6"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "avoid swallowing garbage in comma-separated imports",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:3",
+          "n:2:1"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "cache key",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:5",
+          "n:1:6"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Stop returning another project's cached data",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:6",
+          "n:1:5"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "isolate staging from production cache",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:5",
+          "n:1:6"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "avoid cross project reuse",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:6",
+          "n:1:5"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Prevent the memoizer mixing tenants",
+        "expected": "cache_lesson",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      },
+      {
+        "query": "backup while agents write",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:7",
+          "n:1:8"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "recover old evidence without replacing live memory",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:8",
+          "n:1:7"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Check the copied snapshot watermark",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:8",
+          "n:1:7"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "restore the project store safely",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:5",
+          "n:1:6",
+          "n:1:8",
+          "n:1:7"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Recover a file after deleting its owner",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:7",
+          "n:1:8"
+        ],
+        "truncated": false
+      }
+    ],
+    "negative_cases": [
+      {
+        "query": "translate a poem into Japanese",
+        "empty": true
+      },
+      {
+        "query": "Mars rover battery chemistry",
+        "empty": true
+      },
+      {
+        "query": "iOS push notification certificate",
+        "empty": true
+      },
+      {
+        "query": "payroll withholding for employees",
+        "empty": true
+      },
+      {
+        "query": "ocean salinity measurements",
+        "empty": true
+      },
+      {
+        "query": "guitar chord inversions",
+        "empty": true
+      },
+      {
+        "query": "telescope lens focal length",
+        "empty": true
+      },
+      {
+        "query": "n:999:999",
+        "empty": true
+      }
+    ],
+    "followup_precision_challenges": [
+      {
+        "query": "batch image resizing",
+        "returned_count": 3,
+        "matched_terms": [
+          [
+            "batch"
+          ],
+          [],
+          []
+        ]
+      },
+      {
+        "query": "production music mastering",
+        "returned_count": 2,
+        "matched_terms": [
+          [
+            "production"
+          ],
+          []
+        ]
+      },
+      {
+        "query": "sort constellation stars",
+        "returned_count": 2,
+        "matched_terms": [
+          [
+            "sort"
+          ],
+          [
+            "sort"
+          ]
+        ]
+      },
+      {
+        "query": "backup vocals arrangement",
+        "returned_count": 2,
+        "matched_terms": [
+          [
+            "backup"
+          ],
+          []
+        ]
+      }
+    ],
+    "heldout_mixed_topics": {
+      "cases_sha256": "fe1ee94c835ddf54d689f66d5f18e98067ea62e6192e88fc11cd4180c7bf1ed7",
+      "positive_top5": {
+        "hits": 7,
+        "total": 8
+      },
+      "negative_empty": {
+        "correct": 0,
+        "total": 4
+      },
+      "positive_cases": [
+        {
+          "query": "Our weekly meeting moved an hour after the clocks changed. What did we learn?",
+          "expected": "civil_time",
+          "found_top5": true,
+          "returned": [
+            "civil_time",
+            "deploy_bundle",
+            "job_retry",
+            "test_isolation"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "clock",
+                "hour"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "The release succeeded but visitors still see yesterday's JavaScript. What should I check?",
+          "expected": "deploy_bundle",
+          "found_top5": false,
+          "returned": [
+            "test_isolation"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "but"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Import customer account numbers without losing their initial zeros",
+          "expected": "csv_ids",
+          "found_top5": true,
+          "returned": [
+            "csv_ids",
+            "db_rollback",
+            "sheet_empty"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "account",
+                "customer",
+                "import",
+                "number",
+                "zero"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "without"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "zero"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Resize a folder of portrait photos without making faces wider",
+          "expected": "image_scale",
+          "found_top5": true,
+          "returned": [
+            "image_scale",
+            "db_rollback"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "portrait"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "without"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Warehouse transfer failed after reducing source stock but before crediting destination stock",
+          "expected": "db_rollback",
+          "found_top5": true,
+          "returned": [
+            "db_rollback",
+            "test_isolation",
+            "price_adjustment",
+            "deploy_bundle",
+            "job_retry"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "destination",
+                "fail",
+                "source",
+                "stock",
+                "transfer"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after",
+                "but",
+                "fail"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "stock"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "The mail worker timed out; is retrying delivery safe?",
+          "expected": "job_retry",
+          "found_top5": true,
+          "returned": [
+            "job_retry",
+            "db_rollback"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "delivery",
+                "retry",
+                "worker"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "retry"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Why did replacing missing spreadsheet measurements with zeros reduce the average?",
+          "expected": "sheet_empty",
+          "found_top5": true,
+          "returned": [
+            "sheet_empty",
+            "csv_ids"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "average",
+                "mis",
+                "replac",
+                "spreadsheet",
+                "zero"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "zero"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "A test is green in isolation but red when all tests run together",
+          "expected": "test_isolation",
+          "found_top5": true,
+          "returned": [
+            "test_isolation"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "but",
+                "test"
+              ]
+            }
+          ]
+        }
+      ],
+      "negative_cases": [
+        {
+          "query": "What is the best stock photograph provider for the marketing page?",
+          "empty": false,
+          "returned": [
+            "price_adjustment",
+            "image_scale",
+            "db_rollback",
+            "cache_locale"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "stock"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "photograph"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "stock"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "page"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Create a calendar image showing the quarterly inventory balance",
+          "empty": false,
+          "returned": [
+            "db_rollback",
+            "civil_time",
+            "price_adjustment",
+            "image_scale"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "balance",
+                "create",
+                "inventory"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "calendar"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "create"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "image"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "How should we price translation services for a customer account?",
+          "empty": false,
+          "returned": [
+            "csv_ids",
+            "price_adjustment",
+            "cache_locale"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "account",
+                "customer"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "price"
+              ]
+            },
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "translation"
+              ]
+            }
+          ]
+        },
+        {
+          "query": "Which email subject line improves newsletter open rates?",
+          "empty": false,
+          "returned": [
+            "job_retry"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "email"
+              ]
+            }
+          ]
+        }
+      ],
+      "limit": "Independent agent authored synthetic cases before seeing the rule; no external or human benchmark"
+    },
+    "limit": "Author-created synthetic set; no semantic recall, human demand or productivity guarantee"
+  },
+  "candidate": {
+    "runtime_sha256": "a00ca820613ffe6214eada63551ef959e39e070484996909888ab75ab9d63789",
+    "diagnostic_only": true,
+    "positive_top5": {
+      "hits": 15,
+      "total": 20
+    },
+    "negative_empty": {
+      "correct": 8,
+      "total": 8
+    },
+    "positive_cases": [
+      {
+        "query": "sorting",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "sort numbers",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Avoid repeating the numeric sorting bug",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Rank 2 and 11 correctly",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Order integer scores rather than strings",
+        "expected": "sort_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:1",
+          "n:1:2"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "CSV parser invalid values",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:3",
+          "n:2:1"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "prevent accepting bad input in batch import",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:3",
+          "n:2:1"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "invalid fields",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:2:1",
+          "n:1:3"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "skip empty CSV cells but keep bad data visible",
+        "expected": "csv_correct",
+        "found_top5": true,
+        "returned_ids": [
+          "n:2:1",
+          "n:1:3"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "avoid swallowing garbage in comma-separated imports",
+        "expected": "csv_correct",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      },
+      {
+        "query": "cache key",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:5",
+          "n:1:6"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Stop returning another project's cached data",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:6",
+          "n:1:5"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "isolate staging from production cache",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:5",
+          "n:1:6"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "avoid cross project reuse",
+        "expected": "cache_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:6",
+          "n:1:5"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Prevent the memoizer mixing tenants",
+        "expected": "cache_lesson",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      },
+      {
+        "query": "backup while agents write",
+        "expected": "backup_lesson",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      },
+      {
+        "query": "recover old evidence without replacing live memory",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:8",
+          "n:1:7"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "Check the copied snapshot watermark",
+        "expected": "backup_lesson",
+        "found_top5": true,
+        "returned_ids": [
+          "n:1:8",
+          "n:1:7"
+        ],
+        "truncated": false
+      },
+      {
+        "query": "restore the project store safely",
+        "expected": "backup_lesson",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      },
+      {
+        "query": "Recover a file after deleting its owner",
+        "expected": "backup_lesson",
+        "found_top5": false,
+        "returned_ids": [],
+        "truncated": false
+      }
+    ],
+    "negative_cases": [
+      {
+        "query": "translate a poem into Japanese",
+        "empty": true
+      },
+      {
+        "query": "Mars rover battery chemistry",
+        "empty": true
+      },
+      {
+        "query": "iOS push notification certificate",
+        "empty": true
+      },
+      {
+        "query": "payroll withholding for employees",
+        "empty": true
+      },
+      {
+        "query": "ocean salinity measurements",
+        "empty": true
+      },
+      {
+        "query": "guitar chord inversions",
+        "empty": true
+      },
+      {
+        "query": "telescope lens focal length",
+        "empty": true
+      },
+      {
+        "query": "n:999:999",
+        "empty": true
+      }
+    ],
+    "followup_precision_challenges": [
+      {
+        "query": "batch image resizing",
+        "returned_count": 0,
+        "matched_terms": []
+      },
+      {
+        "query": "production music mastering",
+        "returned_count": 0,
+        "matched_terms": []
+      },
+      {
+        "query": "sort constellation stars",
+        "returned_count": 0,
+        "matched_terms": []
+      },
+      {
+        "query": "backup vocals arrangement",
+        "returned_count": 0,
+        "matched_terms": []
+      }
+    ],
+    "heldout_mixed_topics": {
+      "cases_sha256": "fe1ee94c835ddf54d689f66d5f18e98067ea62e6192e88fc11cd4180c7bf1ed7",
+      "positive_top5": {
+        "hits": 6,
+        "total": 8
+      },
+      "negative_empty": {
+        "correct": 2,
+        "total": 4
+      },
+      "positive_cases": [
+        {
+          "query": "Our weekly meeting moved an hour after the clocks changed. What did we learn?",
+          "expected": "civil_time",
+          "found_top5": true,
+          "returned": [
+            "civil_time"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "clock",
+                "hour"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "The release succeeded but visitors still see yesterday's JavaScript. What should I check?",
+          "expected": "deploy_bundle",
+          "found_top5": false,
+          "returned": [],
+          "truncated": false,
+          "retrieval": []
+        },
+        {
+          "query": "Import customer account numbers without losing their initial zeros",
+          "expected": "csv_ids",
+          "found_top5": true,
+          "returned": [
+            "csv_ids"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "account",
+                "customer",
+                "import",
+                "number",
+                "zero"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "Resize a folder of portrait photos without making faces wider",
+          "expected": "image_scale",
+          "found_top5": false,
+          "returned": [],
+          "truncated": false,
+          "retrieval": []
+        },
+        {
+          "query": "Warehouse transfer failed after reducing source stock but before crediting destination stock",
+          "expected": "db_rollback",
+          "found_top5": true,
+          "returned": [
+            "db_rollback",
+            "test_isolation"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "destination",
+                "fail",
+                "source",
+                "stock",
+                "transfer"
+              ],
+              "required_terms": 2
+            },
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "after",
+                "but",
+                "fail"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "The mail worker timed out; is retrying delivery safe?",
+          "expected": "job_retry",
+          "found_top5": true,
+          "returned": [
+            "job_retry"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "delivery",
+                "retry",
+                "worker"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "Why did replacing missing spreadsheet measurements with zeros reduce the average?",
+          "expected": "sheet_empty",
+          "found_top5": true,
+          "returned": [
+            "sheet_empty"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "average",
+                "mis",
+                "replac",
+                "spreadsheet",
+                "zero"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "A test is green in isolation but red when all tests run together",
+          "expected": "test_isolation",
+          "found_top5": true,
+          "returned": [
+            "test_isolation"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "but",
+                "test"
+              ],
+              "required_terms": 2
+            }
+          ]
+        }
+      ],
+      "negative_cases": [
+        {
+          "query": "What is the best stock photograph provider for the marketing page?",
+          "empty": true,
+          "returned": [],
+          "truncated": false,
+          "retrieval": []
+        },
+        {
+          "query": "Create a calendar image showing the quarterly inventory balance",
+          "empty": false,
+          "returned": [
+            "db_rollback"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "balance",
+                "create",
+                "inventory"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "How should we price translation services for a customer account?",
+          "empty": false,
+          "returned": [
+            "csv_ids"
+          ],
+          "truncated": false,
+          "retrieval": [
+            {
+              "role": "match",
+              "reason": "lexical_overlap",
+              "matched_terms": [
+                "account",
+                "customer"
+              ],
+              "required_terms": 2
+            }
+          ]
+        },
+        {
+          "query": "Which email subject line improves newsletter open rates?",
+          "empty": true,
+          "returned": [],
+          "truncated": false,
+          "retrieval": []
+        }
+      ],
+      "limit": "Independent agent authored synthetic cases before seeing the rule; no external or human benchmark"
+    },
+    "limit": "Author-created synthetic set; no semantic recall, human demand or productivity guarantee"
+  },
+  "review_fix": {
+    "pre_fix_runtime_sha256": "fc66ce164f5b4c4febfc0be9e24ed3077336f4a4c247d4b742f5692e85ad009e",
+    "change": "Independent review found that competing direct matches could bury the correction to a highly ranked superseded seed. Restored correction adjacency without changing the lexical gate or fixtures."
+  },
+  "procedure_use_fix": {
+    "previous_runtime_sha256": "595c4a51fc453d2a7d5114da46e14667775317c254d2dc092e554bab570fc210",
+    "change": "Consult accepts active retrieved lessons and procedures; --record aliases --lesson without changing stored payload fields or replay semantics."
+  }
+}
