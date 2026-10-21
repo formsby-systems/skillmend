@@ -184,7 +184,7 @@ schema migration and synchronization are outside this alpha's scope.
 
 ## Original alpha compatibility
 
-Version `0.1.0a4` retains schema 2. It commits retry receipt contents together
+Version `0.1.0a5` retains schema 2. It commits retry receipt contents together
 with each event and checks complete receipt/event correspondence. Schema 1 from
 the original alpha has no such commitment. New code reads it without modifying its
 database/profile, reporting `legacy_unverified_receipts_read_only`; writes are

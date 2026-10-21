@@ -98,6 +98,19 @@ Record deployment separately from actual invocation and successful normal use.
 Changes beyond current authorization remain proposed, with the concrete patch
 and missing authorization identified; the trial record grants none.
 
+For a project claiming automatic agent/subagent integration, test its **actual**
+dispatch, action and closeout callers. A helper that validates an assignment is
+not coverage if normal work bypasses it. Pass only the relevant prior result,
+current conditions and maintained check into a worker brief; inspect the worker's
+actions and accepted outcome. Keep valid unrelated/no-match work possible.
+This package supplies no universal caller adapter or background learner.
+
+If a project adds timeout/fallback routing, exercise that real caller with a
+controlled live-read failure. A readable backup may omit a newly accepted lesson.
+Compare its retained prefix and required coverage, keep historical/current
+authority distinct, and preserve the prior route before a reviewed refresh.
+A successful historical restore alone does not establish learning continuity.
+
 ## Observe normal use and decide at the checkpoint
 
 Use the existing result owner to append each eligible use, including failures,

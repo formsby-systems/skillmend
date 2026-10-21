@@ -16,7 +16,7 @@ import time
 import uuid
 import warnings
 
-VERSION = "0.1.0a4"
+VERSION = "0.1.0a5"
 SCHEMA = 2
 READABLE_SCHEMAS = {1, 2}
 MAX_SOURCE = 1024 * 1024
@@ -378,12 +378,18 @@ class Graph:
                 records[record["id"]] = {**record, "event": seq, "lifecycle": "active"}
         return records, edges, consults
 
-    def _freshness(self, conn, record, profile, cache):
+    def _read_view(self, conn, cutoff):
+        records, edges, consults = self._view(conn, cutoff)
+        sources = {sid: (path, sha) for sid, path, sha in
+                   conn.execute("SELECT id,path,hash FROM sources WHERE event<=?", (cutoff,))}
+        return records, edges, consults, sources
+
+    def _freshness(self, sources, record, profile, cache):
         if not record["sources"]:
             return {"state": "unsourced", "owners": []}
         owners = []
         for sid in record["sources"]:
-            path, original = conn.execute("SELECT path,hash FROM sources WHERE id=?", (sid,)).fetchone()
+            path, original = sources[sid]
             if profile["mode"] == "snapshot":
                 state = "historical_only"
             else:
@@ -400,10 +406,10 @@ class Graph:
         overall = next((x for x in ("historical_only", "unavailable", "missing", "changed") if x in states), "unchanged")
         return {"state": overall, "owners": owners}
 
-    def _decorate(self, conn, records, profile):
+    def _decorate(self, sources, records, profile):
         cache = {}
         for record in records.values():
-            record["freshness"] = self._freshness(conn, record, profile, cache)
+            record["freshness"] = self._freshness(sources, record, profile, cache)
             if record["type"] == "lesson":
                 record["reuse"] = "recheck_preconditions" if record["freshness"]["state"] == "unchanged" else "historical_recheck_required"
         groups = {}
@@ -421,15 +427,14 @@ class Graph:
                 record["claim_status_basis"] = "active_assertions_with_unchanged_sources;not_proof_or_authorization"
         return records
 
-    def _query(self, conn, profile, base, query, limit, max_bytes, asof=None):
+    def _query(self, profile, cutoff, view, query, limit, max_bytes):
         if not isinstance(query, str) or len(query.encode("utf-8")) > MAX_QUERY:
             fail("query_too_large", f"query must be text of at most {MAX_QUERY} UTF-8 bytes")
         if type(limit) is not int or not 1 <= limit <= 100:
             fail("invalid_input", "limit must be between 1 and 100")
         packet_limit(max_bytes)
-        cutoff = self._cutoff(asof, base)
-        records, edges, _ = self._view(conn, cutoff)
-        records = self._decorate(conn, records, profile)
+        records, edges, _, sources = view
+        records = self._decorate(sources, records, profile)
         terms = search_terms(query)
         id_query = bool(re.fullmatch(r"n:[0-9]+:[0-9]+", query))
         # One shared word in a longer query is too weak to seed graph expansion.
@@ -502,28 +507,31 @@ class Graph:
 
     def query(self, query="", limit=20, max_bytes=8192, asof=None):
         with self._connect() as (conn, profile, base):
-            return self._query(conn, profile, base, query, limit, max_bytes, asof)
+            cutoff = self._cutoff(asof, base)
+            view = self._read_view(conn, cutoff)
+        # Keep the validated prefix, but release SQLite before external source I/O.
+        return self._query(profile, cutoff, view, query, limit, max_bytes)
 
     def explain(self, record_id, max_bytes=8192, asof=None):
         packet_limit(max_bytes)
         with self._connect() as (conn, profile, base):
             cutoff = self._cutoff(asof, base)
-            records, edges, consults = self._view(conn, cutoff)
-            if record_id in consults:
-                consultation = {key: value for key, value in consults[record_id].items() if key != "receipt"}
-                result = {"ok": True, "asof": cutoff, "consult": consultation, **self._legacy_warning(profile)}
-                if len(encoded(result)) + 1 > max_bytes:
-                    fail("packet_too_small", "Consultation does not fit the packet cap")
-                return result
-            if record_id not in records:
-                fail("not_found", "Record does not exist at this prefix")
-            records = self._decorate(conn, records, profile)
-            related = [edge for edge in edges if record_id in (edge["from"], edge["to"])]
-            # One atomic explanation; never present a cropped record as complete.
-            result = {"ok": True, "asof": cutoff, "record": records[record_id], "edges": related, **self._legacy_warning(profile)}
+            records, edges, consults, sources = self._read_view(conn, cutoff)
+        if record_id in consults:
+            consultation = {key: value for key, value in consults[record_id].items() if key != "receipt"}
+            result = {"ok": True, "asof": cutoff, "consult": consultation, **self._legacy_warning(profile)}
             if len(encoded(result)) + 1 > max_bytes:
-                fail("packet_too_small", "Explanation does not fit the packet cap")
+                fail("packet_too_small", "Consultation does not fit the packet cap")
             return result
+        if record_id not in records:
+            fail("not_found", "Record does not exist at this prefix")
+        records = self._decorate(sources, records, profile)
+        related = [edge for edge in edges if record_id in (edge["from"], edge["to"])]
+        # One atomic explanation; never present a cropped record as complete.
+        result = {"ok": True, "asof": cutoff, "record": records[record_id], "edges": related, **self._legacy_warning(profile)}
+        if len(encoded(result)) + 1 > max_bytes:
+            fail("packet_too_small", "Explanation does not fit the packet cap")
+        return result
 
     def source(self, source_id, max_bytes=8192, asof=None, text=False):
         packet_limit(max_bytes)
@@ -690,7 +698,9 @@ class Graph:
                 fail("outcome_exists", "Consultation requires a new, absent outcome artifact path")
             if not isinstance(lessons, list) or not lessons or len(lessons) > 16 or len(set(lessons)) != len(lessons):
                 fail("invalid_input", "Consult must name 1–16 unique lesson or procedure IDs")
-            snapshot = self._query(conn, profile, actual, query, 100, max_bytes)
+            # Consultation keeps retrieval and its receipt in this write transaction.
+            cutoff = actual["event_count"]
+            snapshot = self._query(profile, cutoff, self._read_view(conn, cutoff), query, 100, max_bytes)
             results = {record["id"]: record for record in snapshot["records"]}
             if any(rid not in results or results[rid]["type"] not in {"lesson", "procedure"} or results[rid]["lifecycle"] != "active" for rid in lessons):
                 fail("lesson_not_retrieved", "Every selected record must appear as an active lesson or procedure in the actual bounded retrieval")

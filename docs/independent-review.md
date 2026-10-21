@@ -132,3 +132,23 @@ current-source/skill reads before edits and later route uptake 2/2, without ledg
 creation. It also found added backup-copy storage omitted by the method-store
 metric. The comparison now reports it explicitly; the retake provides no evidence
 of lower upkeep than a map alone.
+
+## 0.1.0a5 read concurrency repair
+
+A synthetic slow-source probe showed that source freshness I/O held SQLite's read
+transaction, delaying another writer. Query/explain now detach the validated view
+and source path/hash metadata before external I/O. An independent reviewer ran
+all 58 tests, reproduced both old-runtime failures, and checked concurrent
+correction, changed source bytes, full-prefix integrity refusals even for earlier
+as-of reads, plus consultation atomicity and exact replay. No blocking finding
+remained. This is a specific lock repair, not general latency or learning proof.
+
+The unchanged core also passed three new, prospectively frozen task exposures:
+accepted work already covering the request, a changed contract, and an unrelated
+valid feature. An independent reviewer reran CLI acceptance, inspected trace
+order and edits, and checked retained rollback equivalence. No duplicate production
+implementation or false block was found. Prior owners/current sources informed
+the decisions. Raw churn includes harness installation and must exclude that
+when describing user upkeep; evidence CSVs and rollback copies still count.
+The result supports keeping the core short in these cases, not a general benefit
+over a good map or a reason to claim automatic project-wide integration.

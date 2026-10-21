@@ -11,6 +11,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/project-memory/scripts/graph.py"
@@ -221,6 +222,68 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(1, sum(result["ok"] for result in results))
         self.assertEqual(["stale_base"], [result["error"]["code"] for result in results if not result["ok"]])
         self.assertEqual(1, self.graph.prepare()["base"]["event_count"])
+
+    def test_reader_source_checks_release_sqlite_and_keep_original_prefix(self):
+        for operation in ("query", "explain"):
+            with self.subTest(operation=operation):
+                old = self.add_lesson()
+                cutoff = self.graph.prepare()["base"]["event_count"]
+                correction = self.proposal(
+                    [self.lesson(local_id="new", text="Revised numeric sorting procedure.")],
+                    changes=[{"action": "supersede", "target": old, "replacement": "new"}])
+                reader = Graph(self.root)
+                entered, release, written = threading.Event(), threading.Event(), threading.Event()
+                original = reader._read_file
+                results, errors = {}, []
+
+                def paused_source(*args):
+                    entered.set()
+                    if not release.wait(10):
+                        raise TimeoutError("Source-check release not received")
+                    return original(*args)
+
+                def read():
+                    try:
+                        results["reader"] = getattr(reader, operation)(old)
+                    except BaseException as exc:
+                        errors.append(exc)
+
+                def write():
+                    try:
+                        results["writer"] = Graph(self.root).add(correction)
+                    except BaseException as exc:
+                        errors.append(exc)
+                    finally:
+                        written.set()
+
+                reader._read_file = paused_source
+                read_thread = threading.Thread(target=read)
+                write_thread = threading.Thread(target=write)
+                read_thread.start()
+                try:
+                    self.assertTrue(entered.wait(5), "Reader did not reach external source I/O")
+                    write_thread.start()
+                    self.assertTrue(written.wait(5), "Source freshness read blocked the writer commit")
+                    self.assertFalse(release.is_set())
+                finally:
+                    release.set()
+                    read_thread.join(5)
+                    if write_thread.ident is not None:
+                        write_thread.join(5)
+                self.assertFalse(read_thread.is_alive())
+                self.assertFalse(write_thread.is_alive())
+                self.assertEqual([], errors)
+                answer = results["reader"]
+                self.assertEqual(cutoff, answer["asof"])
+                selected = answer["records"] if operation == "query" else [answer["record"]]
+                self.assertEqual([old], [record["id"] for record in selected])
+                self.assertEqual("active", selected[0]["lifecycle"])
+                self.assertNotIn("replacement", selected[0])
+                self.assertEqual("unchanged", selected[0]["freshness"]["state"])
+                latest = self.graph.explain(old)
+                self.assertEqual(cutoff + 1, latest["asof"])
+                self.assertEqual("superseded", latest["record"]["lifecycle"])
+                self.assertEqual(results["writer"]["record_ids"]["new"], latest["record"]["replacement"])
 
     def test_process_crash_after_insert_has_no_partial_transaction(self):
         code = """

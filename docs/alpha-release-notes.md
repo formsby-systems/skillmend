@@ -1,3 +1,6 @@
+> Historical 0.1.0a4 candidate. Publication is on hold while the current
+> development follow-up is evaluated. This page is not a new release approval.
+
 # Skillmend 0.1.0a4 alpha
 
 Project learning for coding agents: turn an observed result into a tested,

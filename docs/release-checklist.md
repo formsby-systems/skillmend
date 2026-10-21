@@ -1,6 +1,9 @@
 # Release readiness
 
-Candidate: **0.1.0a4 alpha**. This checklist records preparation while the repository
+**Publication on hold.** Development version: **0.1.0a5**. The earlier 0.1.0a4
+draft/tag is retained unchanged as historical source; its draft is marked on hold.
+New field-derived failure checks and their limits must be reviewed before choosing
+a new release candidate. This checklist records preparation while the repository
 is private. Publication is a separate maintainer decision after reviewing the exact
 candidate and release notes.
 

@@ -1,12 +1,12 @@
 # Alpha validation
 
-Version: `0.1.0a4`. These are software and workflow checks on synthetic projects,
+Version: `0.1.0a5`. These are software and workflow checks on synthetic projects,
 not a benchmark demonstrating productivity or permanent mistake prevention.
 
 The follow-up [independent review](independent-review.md) includes a real receipt
 integrity defect found after the first release checks, its repair, the candid
 usability verdict, competing alternatives and remaining false-positive retrieval.
-The current suite has 57 tests, including execution from an installed bundle
+The current suite has 58 tests, including execution from an installed bundle
 without the repository layout. The conservative retrieval rule finds 15/20
 intended lessons in the original set, with 8/8 unrelated queries empty and all
 four known one-word traps rejected. The frozen independent-agent mixed-topic set
@@ -69,6 +69,24 @@ retrieval or utility benchmark. Inspect the [complete evaluation](evaluation.md)
   used its isolated non-Git mode. Both sessions attempted unavailable Git status,
   and one broad source read encountered `__pycache__`. Those tool failures are
   retained; they did not prevent source inspection or the verified repair.
+
+- A controlled slow-source probe exposed a reader holding SQLite against a
+  concurrent writer. Query/explain now detach validated prefix metadata before
+  source I/O. The new gated regression fails against the earlier runtime and
+  passes for both operations after repair: the writer commits a correction while
+  the reader remains paused, the reader retains its old prefix, and the next read
+  sees the correction. Independent review verified full-prefix corruption refusal,
+  changed source bytes and unchanged atomic consultation/replay behavior. This
+  removes one lock cause; it adds no hard filesystem timeout or automatic failover.
+
+- Three independently authored, frozen source-recovery cases exercised the
+  existing core skill in fresh Codex sessions: already-covered work (3/3 checks),
+  a changed requirement (5/5), and valid unrelated work (4/4). Independent trace
+  review confirmed original-source/prior-result consultation, appropriate scope,
+  no duplicate production implementation and no false blocking. The covered case
+  changed no production code. Extra evidence/test artifacts still added upkeep.
+  This is one-condition synthetic capability evidence, not an incremental-value
+  estimate; no new mandatory core instructions were justified or added.
 
 The first local test environment is macOS with Python 3.14.5. GitHub Actions runs
 the suite and demo on the declared Linux/macOS matrix; inspect the actual Checks

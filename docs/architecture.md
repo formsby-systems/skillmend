@@ -69,6 +69,15 @@ those original alpha stores remain unchanged and read-only with explicit warning
 Exact payload
 replays are resolved before stale-base refusal. A new stale proposal is refused.
 
+Read-only query/explain operations detach their validated event view and source
+path/hash metadata in one SQLite transaction, then close it before reading current
+source files. Slow source I/O can still stall that reader, but no longer holds a
+SQLite read transaction against another writer. The answer retains its original
+`asof` event prefix even if a correction commits meanwhile; source freshness is
+observed afterward and is not a filesystem snapshot. Consultation is a write and
+keeps retrieval plus its receipt atomic in the original write transaction; write
+operations can still wait on source I/O. No WAL or schema change is required.
+
 The canonical root is the only writer. Copying a database/profile into a different
 clone or worktree is not a merge or a new writer. This alpha provides no shared
 remote service, multi-host locking, live migration or automatic rebinding. Use

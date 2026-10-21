@@ -148,7 +148,7 @@ python3 evaluations/recall.py
 Share sanitized onboarding failures, failed trials and later-use outcomes. See
 [validation](docs/validation.md), [contributing](CONTRIBUTING.md),
 [name and adoption research](docs/name-and-adoption.md), and
-[launch plan](docs/launch-plan.md). Stars are an attention signal; repeat useful
+[launch plan](docs/launch-plan.md) and [distribution decision](docs/distribution.md). Stars are an attention signal; repeat useful
 work is the goal. No external user study has been completed.
 
 MIT licensed. Linked projects and papers retain their own licenses; no private

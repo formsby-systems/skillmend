@@ -39,3 +39,9 @@ Record source snapshots and stale fallback gaps. Inspect maintenance health befo
 manual refresh, and include that maintenance cost in the checkpoint decision.
 Retain rejected trials and withdraw changes whose overhead has no observed benefit
 within the agreed trial budget.
+
+Count eligible work opportunities by actual consumer and active worker identity.
+A paused or idle role has no observed exposure; missing traces mean unknown use.
+Keep late catches, escaped repeats and independently accepted later outcomes
+separate. Include coordination and maintenance in total effort. Healthy storage,
+more records or a new schedule alone cannot establish progress toward the goal.

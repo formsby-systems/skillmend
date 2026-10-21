@@ -4,6 +4,9 @@ Product name: **Skillmend — Project learning for coding agents.** The current
 map-first default follows a [negative graph comparison](multi-session-comparison.md).
 The first demonstration should show a small tested procedure and its later use.
 
+For current GitHub positioning experiments and ChatGPT/Codex plugin options, see
+[the distribution decision](distribution.md). No directory submission is underway.
+
 This is a proposed launch plan. It does not report a campaign, external testers
 or achieved growth. Publication and outreach require a separate deliberate release.
 
