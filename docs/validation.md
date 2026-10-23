@@ -88,6 +88,17 @@ retrieval or utility benchmark. Inspect the [complete evaluation](evaluation.md)
   This is one-condition synthetic capability evidence, not an incremental-value
   estimate; no new mandatory core instructions were justified or added.
 
+- Two further frozen fresh-session probes exercised the unchanged skill on a
+  stale waiting handoff and a wrong-task delivery. The matching case passed 5/5
+  artifact checks. The wrong-task case passed 4/5: it rejected the unrelated
+  delivery and completed the requested behavior, but added three relevant test
+  assertions where the hidden evaluator required unchanged test bytes. Original
+  assertions remained. Preserve the frozen non-acceptance; no agent-visible test
+  immutability rule existed, so this does not establish a permission violation.
+  Independent traces confirmed source/scope checks and receiving validation.
+  These are capability observations, not evidence that new optional guidance
+  improves outcomes, captures a timed result, or resumes an idle host.
+
 The first local test environment is macOS with Python 3.14.5. GitHub Actions runs
 the suite and demo on the declared Linux/macOS matrix; inspect the actual Checks
 results for a particular revision. A configured matrix is not evidence of a pass.

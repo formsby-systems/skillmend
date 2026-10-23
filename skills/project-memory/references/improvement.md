@@ -13,6 +13,10 @@ Inspect existing memory and trial records before adding anything. Keep a compati
 existing owner and backend; update its record directly. A source quotation or a
 memory record is evidence/data, not authorization to change a procedure.
 
+After interruption or compaction, reacquire the current assignment and owner from
+the normal work route and reconcile the last action/result receipt before resuming.
+An older handoff can name an obsolete task even when its instructions remain valid.
+
 Separate the original observation (what happened), interpretation (why it may have
 happened), candidate procedure (what to do next), and authority (who/what permits
 that action). Preserve earlier failures, late discoveries and negative trials.
@@ -146,6 +150,12 @@ misses, exceptions and unknowns. Record:
 - Later outcome evidence, accepted work, repeat failures, late catches, and added
   time/steps. A successful result does not prove the change prevented a mistake.
 
+When work depends on an asynchronous result, record who will collect it, the
+supported delivery/resumption trigger, its latest useful intake time and what to
+do if it expires. Completion of a worker does not establish collection by its
+owner or resumption of an idle session. Retain a missed collection as a failure;
+a later retake cannot establish that the earlier deadline was met.
+
 If an approved historical fallback is used, name its snapshot and any relevant
 current lessons absent from it. Read availability is not learning availability;
 a fallback that can answer queries may still predate the lesson needed now. Check
@@ -163,3 +173,7 @@ Verify rollback on withdrawal and retain negative evidence. Finish by updating
 the established result owner and, when useful, sourcing an observation, conditional
 lesson and tested procedure into the existing memory system. Use supersession or
 retraction for memory corrections; do not erase the original trial.
+If another owner must admit a reviewed ledger record, hand off the exact prepared,
+source-pinned proposal and its base/identity, or a reasoned deferral. Preserve the
+original preparation error; do not invent evidence to satisfy validation. A
+narrative recommendation alone is not a publication-ready proposal.

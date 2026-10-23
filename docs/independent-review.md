@@ -165,3 +165,12 @@ productivity benchmark. The core skill and runtime remain unchanged.
 A synthetic regression also checks that a source changing after consultation
 does not rewrite the saved retrieval or prevent truthful historical closeout;
 current retrieval still requires a fresh applicability check.
+
+The optional workflow now also names interruption recovery, an asynchronous
+collection owner/trigger/deadline, and prepared admission or reasoned deferral.
+These clarify project handoffs; no scheduler, dispatcher or automatic publisher
+is included. Two fresh-session probes of the preceding instructions support
+retaining the core: result/scope reconciliation worked in both, with one frozen
+artifact non-acceptance for additional relevant tests. The evaluator mismatch is
+retained separately from behavioral correctness; future protocols must disclose
+real constraints. No measured benefit is attributed to the new reference text.

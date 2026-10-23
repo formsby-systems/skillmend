@@ -31,6 +31,11 @@ lookup, maintenance and failed attempts. Retain denominators, missing outcomes
 and contrary evidence. A small pilot supports descriptive findings; it is not
 a universal performance estimate.
 
+Make real task constraints visible to workers. Distinguish semantic preservation
+from byte identity. If a frozen criterion rejects useful extra validation, retain
+that score and explain the mismatch; revise a future protocol prospectively,
+rather than rewriting the completed result or adding a task restriction afterward.
+
 For any published case, provide synthetic or explicitly redistributable artifacts,
 exact package version, host/model version, baseline, stopping rule and limitations.
 Never publish original private project memory as an evaluation fixture.

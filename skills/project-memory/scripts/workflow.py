@@ -16,6 +16,7 @@ Status: draft; not an active instruction or an accepted improvement.
 - Current instructions, work/result owner, and applicable permissions:
 - Existing memory/backend and current environment:
 - Actual consumer and existing entrypoint that would route to this procedure:
+- Current assignment and last action/result receipt to reconcile after interruption:
 - Original observations, previous failures, late catches, and negative trials:
 - Interpretation/hypothesis (distinct from observations):
 - Decisive source owners and snapshot/version; current applicability:
@@ -29,6 +30,7 @@ Status: draft; not an active instruction or an accepted improvement.
 - Expected benefit and falsifying result:
 - Checks for the target failure and existing supported routes:
 - Checkpoint (date or exposure count), effort limit, and stop/withdrawal rule:
+- If asynchronous: collection owner, supported trigger, latest useful intake, expiry disposition:
 - Prior version or patch and exact bounded rollback steps:
 
 ## Trial and activation
