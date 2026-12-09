@@ -146,10 +146,12 @@ python3 evaluations/recall.py
 ```
 
 Share sanitized onboarding failures, failed trials and later-use outcomes. See
-[validation](docs/validation.md), [contributing](CONTRIBUTING.md),
-[name and adoption research](docs/name-and-adoption.md), and
-[launch plan](docs/launch-plan.md) and [distribution decision](docs/distribution.md). Stars are an attention signal; repeat useful
-work is the goal. No external user study has been completed.
+[validation](docs/validation.md) and [contributing](CONTRIBUTING.md). No external
+user study has been completed.
+
+## Who wrote what
+
+AI coding tools wrote most of the code and documents here. I set the question (does a graph help a coding agent beyond a plain project map?), chose the test design, decided to make the map the default after the graph showed no advantage, and reviewed the results. The negative findings stay in the repository on purpose.
 
 MIT licensed. Linked projects and papers retain their own licenses; no private
 project material or third-party implementation is bundled.
