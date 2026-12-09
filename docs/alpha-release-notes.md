@@ -1,5 +1,6 @@
-> Historical 0.1.0a4 candidate. Publication is on hold while the current
-> development follow-up is evaluated. This page is not a new release approval.
+> Historical 0.1.0a4 candidate notes. The repository is public as an experimental
+> alpha source (December 2026); no new release has been cut. This page is not a
+> new release approval.
 
 # Skillmend 0.1.0a4 alpha
 

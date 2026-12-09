@@ -1,11 +1,10 @@
 # Release readiness
 
-**Publication on hold.** Development version: **0.1.0a5**. The earlier 0.1.0a4
-draft/tag is retained unchanged as historical source; its draft is marked on hold.
-New field-derived failure checks and their limits must be reviewed before choosing
-a new release candidate. This checklist records preparation while the repository
-is private. Publication is a separate maintainer decision after reviewing the exact
-candidate and release notes.
+**Source repository public (experimental alpha), December 9 2026.** Development version:
+**0.1.0a5**. No new release or tag has been cut: the earlier 0.1.0a4 draft/tag is retained
+unchanged as historical source. New field-derived failure checks and their limits still
+need review before choosing a release candidate, so treat `main` as a working alpha.
+The checklist below records how a release candidate should be verified.
 
 ## What is ready
 
